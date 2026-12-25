@@ -2,6 +2,8 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 import json
 u='http://127.0.0.1:8787'
+topics=json.loads(Path('content/topics.json').read_text(encoding='utf8'))
+assert [row[0] for row in topics]==['atoms','methods','potentials','experiments','ai']
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='msedge')
  p=b.new_page(reduced_motion='reduce')
@@ -73,10 +75,24 @@ with sync_playwright() as pw:
    p.locator(f'nav a[href="{target}"]').click()
    p.wait_for_url(u+target)
    p.goto(u+path)
-  for j,code in enumerate(['atoms','scales','potentials','methods','experiments']):
-   p.locator('.areas .topic').nth(j).click()
+  zh=path=='/zh/'
+  for j,row in enumerate(topics):
+   code,label=row[0],row[1+zh]
+   tile=p.locator('.areas .topic').nth(j)
+   assert tile.locator('h3').get_attribute('aria-label')==label
+   assert tile.locator('use').get_attribute('href').endswith('#'+code)
+   tile.click()
    p.wait_for_url(u+path+'research/'+code+'/')
+   assert p.locator('main h1').inner_text()==label
+   assert p.locator('main .intro').inner_text()==row[3+zh]
+   assert p.locator('.lang').get_attribute('href')==('/' if zh else '/zh/')+'research/'+code+'/'
+   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(path,code)
    p.go_back()
+  p.goto(u+path+'research/')
+  assert p.locator('main .topic h3').all_text_contents()==[row[1+zh] for row in topics]
+  assert p.locator('main .topic').evaluate_all('els=>els.map(a=>a.pathname)')==[path+'research/'+row[0]+'/' for row in topics]
+  p.goto(u+path+'research/scales/')
+  p.wait_for_url(u+path+'research/methods/',timeout=5000)
  for key in ['about','activity','research','publications','contact']:
   p.goto(u+'/#'+key)
   p.wait_for_url(u+'/academic/#'+key,timeout=5000)
@@ -86,5 +102,5 @@ with sync_playwright() as pw:
   p.wait_for_url(u+'/talks/#'+id,timeout=4500)
   assert p.locator('#'+id).count()==1
  assert not errors,errors
- print('PASS 24 page checks, three viewports and all ten direction links, language, navigation, selected papers, full archive search/year, academic return and 7 redirects')
+ print('PASS 24 page checks, 13 home widths, both research lists, 10 direction links and details, language, navigation, selected papers, archive search/year, academic return, 2 multiscale redirects and 7 talk redirects')
  b.close()

@@ -90,10 +90,10 @@ def areas():return ''.join(topic(t,n) for n,t in enumerate(topics,1))
 # Only the homepage uses a fixed phrase break. Keep the original titles in topics.json.
 home_breaks={
  'atoms':('Atomistic','原子尺度'),
- 'scales':('Multiscale','多尺度'),
- 'potentials':('Machine Learning','机器学习'),
  'methods':('Computational','计算方法'),
+ 'potentials':('Machine Learning','机器学习'),
  'experiments':('Experiment-driven','实验驱动的'),
+ 'ai':('AI','人工智能'),
 }
 def home_topic(t):
  code=t[0]
@@ -102,7 +102,7 @@ def home_topic(t):
  second=label.removeprefix(first).strip()
  check(label.startswith(first) and second, 'Review homepage line break for '+code)
  return f"""<a class="topic" href="{url('research/'+code)}">
-   <svg class="glyph" aria-hidden="true" viewBox="0 0 64 56"><use href="/symbols.svg#{code}"/></svg>
+   <svg class="glyph" aria-hidden="true" viewBox="0 0 64 56"><use href="/symbols.svg?v=areas2#{code}"/></svg>
    <h3 aria-label="{e(label)}">{e(first)}<br>{e(second)}</h3>
    <p>{e(summaries[code][zh])}</p>
    <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg>
@@ -121,8 +121,8 @@ def page(key,name,body,desc='',image=''):
  <title>{name} · Molight</title><meta name="description" content="{desc}"><link rel="canonical" href="{base+path}">
  <link rel="alternate" hreflang="en" href="{base+url(key,False)}"><link rel="alternate" hreflang="zh" href="{base+url(key,True)}">
  <meta property="og:title" content="{name} · Molight"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{base+path}"><meta property="og:image" content="{e(share)}">
- <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/portal.css?v=surface1"><script defer src="/portal.js"></script></head>
- <body class="{'front' if not key else 'detail'}"><header><div class="wrap bar"><a href="{url('')}" class="brand"><img src="/mark.svg" alt="">Molight</a><nav id="nav">{links}</nav><a class="lang" href="{url(key,not zh)}">{tr('中文','EN')}</a><button aria-controls="nav" aria-expanded="false">{tr('Menu','菜单')} ☰</button></div></header>
+ <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=surface1"><script defer src="/portal.js"></script></head>
+ <body class="{'front' if not key else 'detail'}"><header><div class="wrap bar"><a href="{url('')}" class="brand"><img src="/mark.svg?v=atoms" alt="">Molight</a><nav id="nav">{links}</nav><a class="lang" href="{url(key,not zh)}">{tr('中文','EN')}</a><button aria-controls="nav" aria-expanded="false">{tr('Menu','菜单')} ☰</button></div></header>
  <main>{body}</main><footer><div class="wrap"><a href="{url('')}">Molight · Modeling Light</a>{socials}<a href="mailto:yibindong@sdu.edu.cn">yibindong@sdu.edu.cn</a></div></footer></body></html>""")
 def head(name,desc='',parent=''):
  return f'<div class="wrap inner">'+(A(parent,nav[parent][zh]) if parent else '')+f'<h1>{e(name)}</h1><p class="intro">{e(desc)}</p>'
@@ -146,6 +146,9 @@ for zh in [False,True]:
  </section>"""
  page('',tr('Modeling Light','模拟之光'),home,image='/surface.webp')
  page('research',nav['research'][zh],head(nav['research'][zh])+areas()+'</div>')
+ # Multiscale modeling now belongs to computational methods. Keep old bookmarks working.
+ methods_url=url('research/methods')
+ put(url('research/scales'),f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{e(fields["methods"][1+zh])}</title><link rel="canonical" href="{base+methods_url}"><meta http-equiv="refresh" content="0;url={methods_url}">{A("research/methods",fields["methods"][1+zh])}</html>')
  for t in topics:
   rows=[r for r in data if t[0] in r['topics']]
   page('research/'+t[0],t[1+zh],head(t[1+zh],t[3+zh],'research')+section(tr('Related work','相关成果'),listing(rows) or A('collaboration',tr('Discuss this research direction','探讨这一研究方向')),A('publications',nav['publications'][zh]))+'</div>',t[3+zh])

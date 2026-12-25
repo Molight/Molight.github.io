@@ -3,20 +3,20 @@
     "Defects, interfaces and phase changes under irradiation.",
     "研究辐照引起的缺陷、界面演化与相变。"
   ],
-  "scales": [
-    "Linking atomic interactions to the strength of materials.",
-    "从原子间相互作用理解材料的宏观强度。"
+  "methods": [
+    "Multiscale models link defects to material strength.",
+    "用多尺度模拟研究缺陷对材料强度的影响。"
   ],
   "potentials": [
-    "Learning atomic forces and testing how well models transfer.",
+    "Learning atomic forces and testing transferability.",
     "学习原子间作用力，检验势函数的可迁移性。"
-  ],
-  "methods": [
-    "Faster simulations and AI-assisted materials research.",
-    "加速物理模拟，用人工智能辅助材料研究。"
   ],
   "experiments": [
     "Using measurements to explain why materials degrade.",
     "结合实验观测，解释材料退化与失效机制。"
+  ],
+  "ai": [
+    "Using AI to screen materials and plan experiments.",
+    "用人工智能筛选候选材料，规划下一轮实验。"
   ]
 }

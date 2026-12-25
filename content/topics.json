@@ -7,11 +7,11 @@
     "缺陷如何引发失效？从点缺陷、晶界和位错的运动入手，研究辐照损伤、扩散与相变。"
   ],
   [
-    "scales",
-    "Multiscale Materials Modeling",
-    "多尺度材料模拟",
-    "How does a population of defects change the strength of a component? Connect rate theory and cluster dynamics to discrete dislocation dynamics, crystal plasticity, phase fields and finite elements.",
-    "缺陷群如何改变构件强度？从速率理论与团簇动力学出发，衔接离散位错动力学、晶体塑性、相场与有限元模型。"
+    "methods",
+    "Computational Methods",
+    "计算方法与多尺度模拟",
+    "How do defects affect material strength across scales? Rate theory, cluster dynamics and phase-field models describe how microstructures evolve. Discrete dislocation dynamics, crystal plasticity and finite element analysis link these changes to deformation. Computational methods include accelerated molecular dynamics, high-throughput simulations and reduced-order modeling.",
+    "缺陷如何影响材料强度？用速率理论、团簇动力学和相场模型描述微观组织演化，再通过离散位错动力学、晶体塑性和有限元分析研究材料变形。多尺度计算研究还涵盖加速分子动力学、高通量模拟与降阶建模。"
   ],
   [
     "potentials",
@@ -21,17 +21,17 @@
     "势函数在哪些原子环境中可靠？结合主动学习和高通量训练数据，独立检验精度与可迁移性。"
   ],
   [
-    "methods",
-    "Computational Methods & AI",
-    "计算方法与科学智能",
-    "Where can computation be accelerated without losing physical meaning? Explore accelerated molecular dynamics, high-throughput workflows, research agents, reduced-order models and physics-informed learning.",
-    "如何在保留物理含义的同时提升效率？探索加速分子动力学、高通量计算、科研智能体、降阶模型与物理约束机器学习。"
-  ],
-  [
     "experiments",
     "Experiment-driven Modeling",
-    "实验驱动的计算研究",
-    "Which mechanism explains an experimental observation? Compare predictions with measurements of nuclear material evolution, corrosion and failure under extreme conditions to guide materials development.",
-    "哪些机制能解释实验现象？将模型预测与极端环境下核材料演化、腐蚀及失效的观测结果对照，为工程材料研发提供依据。"
+    "实验驱动的材料建模",
+    "Which mechanisms explain the damage observed in experiments? Use measurements of microstructure and material properties to test competing explanations for irradiation damage, corrosion and failure in nuclear materials.",
+    "哪些机制能解释实验中观察到的损伤？结合微观组织表征和材料性能测试，对比不同模型的预测，辨别核材料发生辐照损伤、腐蚀与失效的原因。"
+  ],
+  [
+    "ai",
+    "AI for Science",
+    "人工智能辅助科研",
+    "Which materials should we test next? Explore how physics-informed machine learning can screen candidate materials and how AI agents can use prior results to suggest the next experiment.",
+    "下一步该测试哪些材料？探索如何用物理约束机器学习筛选候选材料，以及如何让科研智能体依据已有结果提出下一轮实验方案。"
   ]
 ]

@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 u='http://127.0.0.1:8787'
 topics=json.loads(Path('content/topics.json').read_text(encoding='utf8'))
+records=json.loads(Path('content/records.json').read_text(encoding='utf8'))
+log_rows=sorted((r for r in records if r['section']=='insights'),key=lambda r:r['date'],reverse=True)
 assert [row[0] for row in topics]==['atoms','methods','potentials','experiments','ai']
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='msedge')
@@ -21,6 +23,11 @@ with sync_playwright() as pw:
     assert p.locator(f'nav a[href="{prefix}insights/"]').text_content()==log_title
     if path==prefix+'insights/':
      assert p.locator('main h1').inner_text()==log_title and p.title()==log_title+' · Molight'
+     assert not p.locator('main select,main input,main .filters,main [data-kind]').count()
+     assert p.locator('main article time').all_text_contents()==[r['date'] for r in log_rows]
+     assert p.locator('main article a').evaluate_all('els=>els.map(a=>a.pathname)')==[path+r['id']+'/' for r in log_rows]
+     if not log_rows:
+      assert list(filter(None,p.locator('main').inner_text().splitlines()))==[log_title,'目前暂无公开日志。' if prefix=='/zh/' else 'No entries have been published yet.']
    if path in ('/', '/zh/'):
     assert p.locator('.cover .bio').count()==0
     assert p.locator('main .topic').count()==5
@@ -47,7 +54,7 @@ with sync_playwright() as pw:
     p.wait_for_url(u+'/academic/publications/')
     assert p.locator('.paper').count()==8
    if path=='/academic/publications/':
-    expected={r['links']['DOI'] for r in json.loads(Path('content/records.json').read_text(encoding='utf8')) if r['section']=='publications' and r['id'] in {'paper-'+str(i) for i in range(1,9)}}
+    expected={r['links']['DOI'] for r in records if r['section']=='publications' and r['id'] in {'paper-'+str(i) for i in range(1,9)}}
     actual=set(p.locator('.paper a[href^="https://doi.org/"]').evaluate_all('els=>els.map(a=>a.href)'))
     assert len(expected)==8 and expected<=actual
     p.get_by_role('button',name='2025').click()

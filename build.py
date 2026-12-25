@@ -31,8 +31,14 @@ for r in data:
  i=r['id'];sec=r['section']
  check(re.fullmatch('[a-z0-9-]+',i) and i not in ids and i not in fields,i)
  ids.add(i)
- check(r['approved'] is True and r['source'].strip() and r['category'] in cats[sec],i)
- check(r['topics'] and set(r['topics'])<=fields.keys() and any(r['title'].values() if isinstance(r['title'],dict) else [r['title']]),i)
+ check(r['approved'] is True and r['source'].strip() and sec in cats,i)
+ if sec=='insights':
+  # The log is chronological. Ignore legacy category labels and allow untagged entries.
+  r.pop('category',None)
+  r.setdefault('topics',[])
+ else:
+  check(r['category'] in cats[sec] and r['topics'],i)
+ check(set(r['topics'])<=fields.keys() and any(r['title'].values() if isinstance(r['title'],dict) else [r['title']]),i)
  check(re.fullmatch(r'\d{4}(-\d\d-\d\d)?',r['date']),i)
  datetime.date.fromisoformat(r['date'] if len(r['date'])>4 else r['date']+'-01-01')
  if sec in states:check(r['status'] in states[sec],i)
@@ -77,6 +83,8 @@ def item(r):return r['section']+'/'+r['id']
 def title(r):return e(loc(r['title']))
 def section(name,body,action=''):return f'<section><div class="heading"><h2>{e(name)}</h2>{action}</div>{body}</section>'
 def card(r):
+ if r['section']=='insights':
+  return f"""<article><time datetime="{r['date']}">{r['date']}</time><div><h3><a href="{url(item(r))}">{title(r)}</a></h3></div><span aria-hidden="true">↗</span></article>"""
  meta=' · '.join(filter(None,[r.get('journal',r['category']),r.get('status'),r.get('version')]))
  pic=f'<img src="{link(r["image"])}" alt="{e(loc(r["alt"]))}">' if r.get('image') else ''
  authors=e(r.get('authors',''))
@@ -102,7 +110,7 @@ def home_topic(t):
  second=label.removeprefix(first).strip()
  check(label.startswith(first) and second, 'Review homepage line break for '+code)
  return f"""<a class="topic" href="{url('research/'+code)}">
-   <svg class="glyph" aria-hidden="true" viewBox="0 0 64 56"><use href="/symbols.svg?v=areas2#{code}"/></svg>
+   <svg class="glyph" aria-hidden="true" viewBox="0 0 64 56"><use href="/symbols.svg?v=fields3#{code}"/></svg>
    <h3 aria-label="{e(label)}">{e(first)}<br>{e(second)}</h3>
    <p>{e(summaries[code][zh])}</p>
    <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg>
@@ -121,7 +129,7 @@ def page(key,name,body,desc='',image=''):
  <title>{name} · Molight</title><meta name="description" content="{desc}"><link rel="canonical" href="{base+path}">
  <link rel="alternate" hreflang="en" href="{base+url(key,False)}"><link rel="alternate" hreflang="zh" href="{base+url(key,True)}">
  <meta property="og:title" content="{name} · Molight"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{base+path}"><meta property="og:image" content="{e(share)}">
- <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=surface1"><script defer src="/portal.js"></script></head>
+ <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=fields3"><script defer src="/portal.js"></script></head>
  <body class="{'front' if not key else 'detail'}"><header><div class="wrap bar"><a href="{url('')}" class="brand"><img src="/mark.svg?v=atoms" alt="">Molight</a><nav id="nav">{links}</nav><a class="lang" href="{url(key,not zh)}">{tr('中文','EN')}</a><button aria-controls="nav" aria-expanded="false">{tr('Menu','菜单')} ☰</button></div></header>
  <main>{body}</main><footer><div class="wrap"><a href="{url('')}">Molight · Modeling Light</a>{socials}<a href="mailto:yibindong@sdu.edu.cn">yibindong@sdu.edu.cn</a></div></footer></body></html>""")
 def head(name,desc='',parent=''):
@@ -155,13 +163,15 @@ for zh in [False,True]:
   related=section(tr('Related work','相关成果'),listing(rows),publications) if rows else publications
   page('research/'+t[0],t[1+zh],head(t[1+zh],t[3+zh],'research')+related+'</div>',t[3+zh])
  empty={'software':tr('This catalogue will document research software, algorithms and interatomic potentials, including versions, licenses and validation cases. No public releases are listed yet.','本栏目将记录科研软件、算法与原子间势的版本、许可和验证案例。目前暂无公开项目。'),
- 'insights':tr('Notes on simulations, experiments and open questions in materials research. No entries have been published yet.','记录材料研究中的模拟、实验与待解问题。目前暂无公开日志。')}
+ 'insights':tr('No entries have been published yet.','目前暂无公开日志。')}
  for sec,options in cats.items():
   rows=[r for r in data if r['section']==sec]
   name=nav[sec][zh]
   if sec=='publications':name=tr('Selected publications','代表性论文')
   body=head(name)
-  if sec=='publications' and len(rows)<=2:
+  if sec=='insights':
+   body+=listing(rows) if rows else '<p class="intro">'+empty[sec]+'</p>'
+  elif sec=='publications' and len(rows)<=2:
    body+=listing(rows)
   elif rows:
    filters='<input type="search" aria-label="Search" placeholder="'+tr('Search titles, authors, keywords…','搜索标题、作者、关键词…')+'">'
@@ -172,15 +182,17 @@ for zh in [False,True]:
    body+='<div class="filters">'+filters+'</div><output aria-live="polite"></output>'+listing(rows)
   else:
    body+='<p class="intro">'+empty.get(sec,'')+'</p>'
-   if sec=='insights':body+='<p>'+ ' · '.join(['原子世界','跨越尺度','科学智能','未来材料','科研思想'] if zh else options)+'</p>'
    body+=A('research',nav['research'][zh])
   if sec=='publications':
    body+=f'<p><a href="/academic/publications/">{tr("Full publication list","完整论文列表")} ↗</a></p>'
   page(sec,name,body+'</div>',empty.get(sec,'') if not rows else name+' · Molight')
  for r in data:
   name=loc(r['title'])
-  body=head(name,' · '.join(filter(None,[r['date'],r.get('journal'),r['category'],r.get('status')])),r['section'])
-  body+='<p>'+e(r.get('authors',''))+'</p><p class="tags">'+' '.join(A('research/'+k,fields[k][1+zh]) for k in r['topics'])+'</p><p>'+e(' · '.join(r['keywords']))+'</p>'
+  if r['section']=='insights':
+   body=head(name,r['date'],r['section'])
+  else:
+   body=head(name,' · '.join(filter(None,[r['date'],r.get('journal'),r['category'],r.get('status')])),r['section'])
+   body+='<p>'+e(r.get('authors',''))+'</p><p class="tags">'+' '.join(A('research/'+k,fields[k][1+zh]) for k in r['topics'])+'</p><p>'+e(' · '.join(r['keywords']))+'</p>'
   if r.get('image'):body+=f'<img class="media" src="{link(r["image"])}" alt="{e(loc(r["alt"]))}">'
   if r.get('animation'):body+=f'<video controls class="media" aria-label="{e(loc(r["alt"]))}" src="{link(r["animation"])}"></video>'
   for key,en,cn in [('summary','Summary','摘要'),('body','Full text','正文'),('principle','Method','技术原理'),('applications','Applications','应用'),('validation','Validation','验证案例'),('version','Version','版本'),('license','License','许可'),('history','Version history','版本记录'),('references','References','参考资料')]:
@@ -192,7 +204,9 @@ for zh in [False,True]:
 zh=False;lang='en'
 put('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+x+'</loc></url>' for x in urls)+'</urlset>')
 put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml')
-put('feed.xml','<rss version="2.0"><channel><title>Molight</title><link>'+base+'/</link><description>Modeling Light</description>'+''.join(f'<item><title>{title(r)}</title><link>{base+url(item(r))}</link><guid>{base+url(item(r))}</guid><description>{e(r["date"]+" · "+r["category"]+" · "+r.get("status",""))}</description></item>' for r in data)+'</channel></rss>')
+def feed_description(r):
+ return e(' · '.join(filter(None,[r['date'],r.get('category'),r.get('status')])))
+put('feed.xml','<rss version="2.0"><channel><title>Molight</title><link>'+base+'/</link><description>Modeling Light</description>'+''.join(f'<item><title>{title(r)}</title><link>{base+url(item(r))}</link><guid>{base+url(item(r))}</guid><description>{feed_description(r)}</description></item>' for r in data)+'</channel></rss>')
 for xml in ['feed.xml','sitemap.xml','lattice.svg']:ET.parse(out/xml)
 for p in out.rglob('*.html'):
  s=p.read_text(encoding='utf8')

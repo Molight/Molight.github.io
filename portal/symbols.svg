@@ -1,29 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-  <!-- Symbol coordinates share a 64 x 56 viewBox. -->
+  <!-- A vacancy and a displaced atom in a lattice. -->
   <symbol id="atoms" viewBox="0 0 64 56">
-    <path d="M10 16 32 4l22 12v24L32 52 10 40ZM10 16l22 12 22-12M32 28v24M32 4v24M10 40l22-12 22 12"/>
-    <g fill="white"><circle cx="10" cy="16" r="4"/><circle cx="32" cy="4" r="3"/><circle cx="54" cy="16" r="4"/><circle cx="54" cy="40" r="4"/><circle cx="32" cy="52" r="3"/><circle cx="10" cy="40" r="4"/></g>
-    <circle cx="32" cy="28" r="6" fill="#f0a052" stroke="none"/>
+    <g stroke="#82adca" stroke-width="2.1">
+      <path d="M10 10H50V48H10ZM10 29H50M30 10V48"/>
+    </g>
+    <g fill="#cee6f8">
+      <circle cx="10" cy="10" r="4.6"/><circle cx="30" cy="10" r="4.6"/><circle cx="50" cy="10" r="4.6"/>
+      <circle cx="10" cy="29" r="4.6"/><circle cx="50" cy="29" r="4.6"/>
+      <circle cx="10" cy="48" r="4.6"/><circle cx="30" cy="48" r="4.6"/><circle cx="50" cy="48" r="4.6"/>
+    </g>
+    <circle cx="30" cy="29" r="6.1" stroke-dasharray="2 4.38" fill="white"/>
+    <circle cx="40" cy="19.5" r="6" fill="#ffac4f" stroke="#b9510d" stroke-width="1.8"/>
   </symbol>
+  <!-- Zoom from a triangular finite-element mesh to an atomic neighborhood. -->
   <symbol id="methods" viewBox="0 0 64 56">
-    <path d="m5 38 27 14 27-14-10-5M5 38l10-5M5 28l27 14 27-14-10-5M5 28l10-5"/>
-    <path fill="#e4f1fb" d="m5 18 27 14 27-14L32 4Z"/>
-    <path d="m14 13 27 14M23 9l27 14m-36 0L41 9M23 27l27-14" stroke-width="1.2"/>
-    <path d="m23 18 9 4.7 9-4.7-9-4.7Z" fill="#f0a052" stroke="none"/>
+    <path fill="#e4f2ff" d="M15 5H57L61 37L25 44Z"/>
+    <path fill="#ffb45f" stroke="none" d="M36 5L43 22L57 5Z"/>
+    <path stroke-width="1.9" d="M15 5L43 22L57 5M36 5L43 22L45 40M20 25L43 22L59 21M43 22L61 37M43 22L25 44"/>
+    <circle cx="43" cy="22" r="2.6" fill="#185488" stroke="none"/>
+    <circle cx="19" cy="37" r="15" fill="white"/>
+    <path d="M12 41L18 30L26 41Z" stroke-width="2"/>
+    <circle cx="18" cy="30" r="3.6" fill="#ffac4f" stroke="none"/>
+    <g fill="#23649c" stroke="none"><circle cx="12" cy="41" r="3.6"/><circle cx="26" cy="41" r="3.6"/></g>
   </symbol>
+  <!-- Pair forces and sampled points on a potential-energy curve. -->
   <symbol id="potentials" viewBox="0 0 64 56">
-    <path d="M6 5v44h53M10 4c3 20 6 37 15 37S37 15 59 15" />
-    <path stroke-dasharray="2 4" d="M25 41v8M6 15h53" opacity=".65"/>
-    <g fill="white"><circle cx="13" cy="21" r="3"/><circle cx="37" cy="28" r="3"/><circle cx="51" cy="16" r="3"/></g>
-    <circle cx="25" cy="41" r="5" fill="#f0a052" stroke="none"/>
+    <path d="M5 6V50H60" stroke-width="2.5"/>
+    <path d="M11 6C13 29 15 43 23 43C32 43 34 27 57 27" stroke-width="3.3"/>
+    <g fill="white" stroke-width="2.3">
+      <circle cx="13.6" cy="25" r="3.1"/><circle cx="23" cy="43" r="3.1"/><circle cx="36" cy="34" r="3.1"/><circle cx="53" cy="27.2" r="3.1"/>
+    </g>
+    <g stroke="#c86111" stroke-width="2.5"><path d="M27 12H36L33 9M36 12L33 15M51 12H42L45 9M42 12L45 15"/></g>
+    <circle cx="23" cy="12" r="5" fill="#ffad4e" stroke="#b9510d" stroke-width="1.7"/>
+    <circle cx="55" cy="12" r="5" fill="#ffad4e" stroke="#b9510d" stroke-width="1.7"/>
   </symbol>
-  <symbol id="ai" viewBox="0 0 64 56">
-    <path d="M9 14 32 5 55 17 32 28 9 14l23 37 23-34M9 41 32 28l23 12L32 51 9 41 32 5l23 35" stroke-width="1.5"/>
-    <g fill="white"><circle cx="9" cy="14" r="4"/><circle cx="9" cy="41" r="4"/><circle cx="32" cy="5" r="4"/><circle cx="32" cy="51" r="4"/><circle cx="55" cy="17" r="4"/><circle cx="55" cy="40" r="4"/></g>
-    <circle cx="32" cy="28" r="5.5" fill="#f0a052" stroke="none"/>
-  </symbol>
+  <!-- Microscope, objective and a highlighted specimen. -->
   <symbol id="experiments" viewBox="0 0 64 56">
-    <path d="M4 45h56M5 35c11-1 14-4 16-14S25 4 28 13s4 20 9 20c6 0 7-18 10-15s3 17 13 17"/>
-    <g fill="#f0a052" stroke="none"><circle cx="8" cy="30" r="2.5"/><circle cx="16" cy="35" r="2.5"/><circle cx="21" cy="18" r="2.5"/><circle cx="26" cy="6" r="2.5"/><circle cx="32" cy="30" r="2.5"/><circle cx="40" cy="36" r="2.5"/><circle cx="46" cy="21" r="2.5"/><circle cx="50" cy="25" r="2.5"/><circle cx="57" cy="38" r="2.5"/></g>
+    <path d="M36 14A17 17 0 0 1 37 48H28V42H37A11 11 0 0 0 36 20Z" fill="#c3def6"/>
+    <path d="M15 47H46Q51 47 53 52H9Q11 47 15 47Z" fill="#dcedfa"/>
+    <g transform="rotate(33 29 17)">
+      <path d="M26 3H32V10H26Z" fill="#216594"/>
+      <path d="M24 3H34M26 24H32V31H26Z" fill="#b8daf4"/>
+      <rect x="23" y="9" width="12" height="16" rx="1.8" fill="#e4f2ff"/>
+    </g>
+    <circle cx="35" cy="17" r="4.8" fill="white"/>
+    <circle cx="35" cy="17" r="1.8" fill="#1c5b92" stroke="none"/>
+    <path d="M11 37H35M17 41H29" stroke-width="3"/>
+    <path d="M17 33H27" stroke="#ea791c" stroke-width="4"/>
+  </symbol>
+  <!-- Layered neural network on an integrated circuit. -->
+  <symbol id="ai" viewBox="0 0 64 56">
+    <path d="M21 3V9M32 3V9M43 3V9M21 47V53M32 47V53M43 47V53M5 17H12M5 28H12M5 39H12M52 17H59M52 28H59M52 39H59" stroke-width="3.2"/>
+    <rect x="12" y="8" width="40" height="40" rx="5" fill="#e4f2ff" stroke-width="2.8"/>
+    <path d="M20 20L32 16L44 28L32 40L20 36L32 28L20 20M32 28H44" stroke-width="2"/>
+    <g fill="#1f5a8d" stroke="none">
+      <circle cx="20" cy="20" r="3.4"/><circle cx="20" cy="36" r="3.4"/><circle cx="44" cy="28" r="3.8"/>
+    </g>
+    <g fill="#f48c29" stroke="none">
+      <circle cx="32" cy="16" r="3.6"/><circle cx="32" cy="28" r="3.6"/><circle cx="32" cy="40" r="3.6"/>
+    </g>
   </symbol>
 </svg>

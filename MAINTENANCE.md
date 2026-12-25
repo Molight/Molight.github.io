@@ -15,7 +15,7 @@
 ## 添加成果
 
 1. 在仓库外私有目录复制 templates/ 下对应 JSON。三类记录分别对应论文、软件和科研日志。科研日志沿用 insights 标识和原有中英文网址，模板为 templates/insights.json。社交文案只作人工编辑草稿，禁止自动发帖。不要把未获许可的内容、联系记录、凭据或涉密数据放入 Git，包括草稿分支。
-2. id 用永久英文小写短横线标识。date 用 YYYY-MM-DD 或仅已知的 YYYY。按日期倒序，同年缺少日月时维持输入顺序。category 从 content/categories.json 选，topics 从 content/topics.json 选一个或多个标识。source 写可公开核验的出处，作者和题目按发表原文填写。title、summary、body、alt 支持字符串或 en、zh 对象，缺失语言自动回退。正文纯文本，空行分段。keywords、history、references 用字符串数组，related 用已有记录 id 数组。
+2. id 用永久英文小写短横线标识。date 用 YYYY-MM-DD 或仅已知的 YYYY。科研日志建议填完整日期，按日期从新到旧排列，同日按录入顺序展示。日志不设分类和筛选，列表只列日期与标题。论文和软件的 category 从 content/categories.json 选，topics 从 content/topics.json 选一个或多个标识。source 写可公开核验的出处，作者和题目按发表原文填写。title、summary、body、alt 支持字符串或 en、zh 对象，缺失语言自动回退。正文纯文本，空行分段。keywords、history、references 用字符串数组，related 用已有记录 id 数组。
 3. 论文状态从 Preprint、Under Review、Accepted、Published 选。仅预印本用 Preprints 分类，审稿中不得标 Published，正式见刊后更新分类、状态、DOI 和 history，保留 arXiv 版本链接。Working Papers 必须有公开许可。软件状态从 Concept、In Development、Experimental、Validated、Released 选，验证须有证据和适用范围。开发状态和工程验收分开。外链仅 HTTPS，PDF、image、animation 可指向 /media/ 下的独立公开文件，动画用 MP4 或 WebM，图像可用 GIF。仅复制被引用的文件。PDF 在 links.PDF 填写；正文用于在线阅读。
 4. 本人确认作者授权、合作协议、数据与图像许可、专利和核材料公开边界后，才将 approved 设为 true 并加入 content/records.json。此标记仅供校验，不代表远程发布许可。首次导入的 true 仅表示沿用公开旧站。中英文门户首页只展示五大科研方向。社交链接在 content/social.json 配置，空值隐藏。
 5. 重建、检查日志、本地预览、对照来源核验，再由本人批准发布。门户的论文、软件和科研日志由 JSON 驱动。学术档案单独维护，新增个人论文要同步 homepage/academic/publications/index.html、计数和年份按钮，必要时更新学术首页精选。会议记录修改 homepage/academic/talks/index.html 并同步学术首页三条精选。旧链接映射在 content/redirects.json，目标 id 必须保留。新旧站资源勿混用。

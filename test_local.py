@@ -12,6 +12,10 @@ with sync_playwright() as pw:
   p.set_viewport_size(dict(width=w,height=920))
   for path in ['/','/zh/','/academic/','/academic/publications/','/academic/talks/','/research/','/publications/','/reports/','/software/','/insights/','/collaboration/','/zh/publications/']:
    p.goto(u+path)
+   if path in ('/', '/zh/'):
+    assert p.locator('main .topic').count()==5
+    assert p.locator('main article').count()==0
+    assert p.locator('main section').count()==1
    if path=="/":p.screenshot(path=f"../outputs/cover{w}.png")
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,path)
    if path in ['/','/zh/','/academic/','/publications/']:

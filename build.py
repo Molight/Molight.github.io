@@ -113,12 +113,6 @@ for zh in [False,True]:
  <div class="actions"><a href="{url('research')}">{tr('Explore research','探索研究')} →</a>{A('academic',nav['academic'][zh])}</div></div>
  <figure><img src="/lattice.svg" alt="{tr('Illustrative lattice with a shifted plane','带有错移面的晶格示意图')}"><figcaption>{tr('Schematic · Lattice displacement','示意图 · 晶格错移')}</figcaption></figure></div></div>
  <div class="wrap"><div class="mission"><h2>From Atoms to Applications.</h2><p>{intro}</p></div>"""
- for sec,label,rows in [('publications',tr('Latest research','最新成果'),[r for r in data if r['section']=='publications' and r['status']=='Published'][:2]),('publications',tr('Preprints','预印本'),[r for r in data if r['category']=='Preprints'][:2]),('software',nav['software'][zh],[r for r in data if r['section']=='software'][:2]),('insights',nav['insights'][zh],[r for r in data if r['section']=='insights'][:2]),('reports',nav['reports'][zh],[r for r in data if r['section']=='reports'][:2])]:
-  if rows:home+=section(label,listing(rows),A(sec,tr('View all','查看全部')))
- latest=re.search(r'<article class="talk-entry"[^>]*>.*?<time datetime="([^"]+)".*?<h3>(.*?)</h3>.*?<p>(.*?)</p>',(out/'academic/talks/index.html').read_text(encoding='utf8'),re.S)
- if latest:
-  date,talk,venue=latest.groups()
-  home+=section(tr('Latest presentation','近期学术报告'),f'<article><time>{date}</time><div><small>{venue}</small><h3><a href="/academic/talks/">{re.sub("<[^>]*>","",talk)}</a></h3></div><span>↗</span></article>',A('academic/talks',tr('All talks','全部报告')).replace('/zh/academic/','/academic/'))
  home+=section(nav['research'][zh],areas(),A('collaboration',nav['collaboration'][zh]))+'</div>'
  page('',tr('Modeling Light','模拟之光'),home)
  page('research',nav['research'][zh],head(nav['research'][zh])+areas()+'</div>')

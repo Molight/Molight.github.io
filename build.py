@@ -118,12 +118,34 @@ def home_topic(t):
  </a>"""
 def entrance():
  action=tr('Enter Molight','进入模拟之光')
- return f"""<dialog class="entrance" aria-label="Molight" aria-describedby="slogan">
+ return f"""<dialog class="entrance" aria-labelledby="wordmark">
    <div class="entrance-copy">
      <button class="enter" type="button" aria-label="{action}" title="{action}" autofocus>
+       <svg class="orbit" viewBox="0 0 240 240" aria-hidden="true">
+         <circle cx="120" cy="120" r="103" stroke-opacity=".28"/>
+         <circle cx="120" cy="120" r="115" stroke-opacity=".23" stroke-dasharray="2 7.032"/>
+         <path d="M21 178A115 115 0 0 1 120 5M219 62A115 115 0 0 1 120 235" stroke="url(#arc)"/>
+         <defs><linearGradient id="arc" x2="0" y2="1">
+            <stop stop-color="#acfbff"/><stop offset=".4" stop-color="#5db9ff" stop-opacity="0"/>
+            <stop offset=".6" stop-color="#5db9ff" stop-opacity="0"/><stop offset="1" stop-color="#acfbff"/>
+         </linearGradient></defs>
+         <circle class="electron" cx="120" cy="5" r="3"/>
+         <circle class="electron" cx="120" cy="235" r="3"/>
+       </svg>
        <img src="/mark.svg?v=atoms" alt="" width="150" height="150" draggable="false">
      </button>
-     <p id="slogan" lang="en">Illuminating the Unknown <span>through <em>Modeling.</em></span></p>
+     <p id="wordmark" lang="en"><span>MOLIGHT</span><svg aria-hidden="true" viewBox="0 0 502 54" fill="url(#ice)" fill-rule="evenodd">
+       <defs><linearGradient id="ice" x2="0" y2="1">
+         <stop stop-color="#ffffff"/><stop offset=".51" stop-color="#e6f7ff"/><stop offset="1" stop-color="#96cdf9"/>
+       </linearGradient></defs>
+       <path d="M0 53V1H12L34 29 56 1H68V53H57V16L34 45 11 16V53Z"/>
+       <path d="M107 0H136Q154 0 154 18V36Q154 54 136 54H107Q89 54 89 36V18Q89 0 107 0ZM109 10Q100 10 100 19V35Q100 44 109 44H134Q143 44 143 35V19Q143 10 134 10Z"/>
+       <path d="M175 1H186V43H231L224 53H175Z"/>
+       <path d="M247 1H258V53H247Z"/>
+       <path d="M341 10H299Q290 10 290 19V35Q290 44 299 44H331V32H310L317 23H342V53H297Q279 53 279 35V19Q279 1 297 1H334Z"/>
+       <path d="M363 1H374V22H412V1H423V53H412V32H374V53H363Z"/>
+       <path d="M442 1H502V11H478V53H466V11H442Z"/>
+     </svg></p>
    </div>
  </dialog><script src="/entrance.js?v=1"></script>"""
 def page(key,name,body,desc='',image=''):
@@ -140,7 +162,7 @@ def page(key,name,body,desc='',image=''):
  <title>{name} · Molight</title><meta name="description" content="{desc}"><link rel="canonical" href="{base+path}">
  <link rel="alternate" hreflang="en" href="{base+url(key,False)}"><link rel="alternate" hreflang="zh" href="{base+url(key,True)}">
  <meta property="og:title" content="{name} · Molight"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{base+path}"><meta property="og:image" content="{e(share)}">
- <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=entrance1"><script defer src="/portal.js?v=entrance1"></script></head>
+ <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=wordmark1"><script defer src="/portal.js?v=entrance1"></script></head>
  <body class="{'front' if not key else 'detail'}">{entrance() if not key else ''}<header><div class="wrap bar"><a href="{url('')}" class="brand"><img src="/mark.svg?v=atoms" alt="">Molight</a><nav id="nav">{links}</nav><a class="lang" href="{url(key,not zh)}">{tr('中文','EN')}</a><button aria-controls="nav" aria-expanded="false">{tr('Menu','菜单')} ☰</button></div></header>
  <main>{body}</main><footer><div class="wrap"><a href="{url('')}">Molight · Modeling Light</a>{socials}<a href="mailto:yibindong@sdu.edu.cn">yibindong@sdu.edu.cn</a></div></footer></body></html>""")
 def head(name,desc='',parent=''):

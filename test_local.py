@@ -16,13 +16,18 @@ with sync_playwright() as pw:
  entry=p.locator('dialog.entrance')
  logo=p.get_by_role('button',name='Enter Molight')
  assert entry.is_visible() and logo.evaluate('el=>el===document.activeElement')
- assert entry.locator('p').text_content()=='Illuminating the Unknown through Modeling.'
+ assert entry.locator('#wordmark').text_content().strip()=='MOLIGHT'
+ assert entry.locator('#wordmark path').count()==7
+ assert p.locator('.motto').inner_text().split()==['Illuminating','the','Unknown','through','Modeling.']
  assert logo.locator('img').evaluate('el=>el.naturalWidth>0')
  for w,h in [(1440,900),(653,729),(390,844),(320,560),(740,320)]:
   p.set_viewport_size(dict(width=w,height=h))
   assert entry.evaluate('el=>el.scrollWidth===innerWidth && el.scrollHeight<=innerHeight'),(w,h)
   box=logo.bounding_box()
   assert abs(box['x']+box['width']/2-w/2)<1
+  word=entry.locator('#wordmark svg').bounding_box()
+  assert abs(word['x']+word['width']/2-w/2)<1 and word['x']>=24
+  assert word['y']>box['y']+box['height'] and word['y']+word['height']<h
   p.screenshot(path=f'../outputs/entrance{w}.png')
  logo.click()
  assert not entry.is_visible()
@@ -35,6 +40,7 @@ with sync_playwright() as pw:
   q.goto(u+'/zh/')
   trigger=q.get_by_role('button',name='进入模拟之光')
   assert trigger.is_visible()
+  assert q.get_by_role('dialog',name='MOLIGHT',exact=True).is_visible()
   if action=='tap':trigger.tap()
   else:q.keyboard.press(action)
   q.locator('.entrance').wait_for(state='hidden',timeout=2500)

@@ -19,7 +19,8 @@
       "DOI": "https://doi.org/10.1038/s41467-025-66125-9"
     },
     "approved": true,
-    "source": "Academic Profile / Publications · 6db2fff"
+    "source": "Academic Profile / Publications · 6db2fff",
+    "portal": true
   },
   {
     "id": "paper-2",
@@ -41,7 +42,8 @@
       "DOI": "https://doi.org/10.1016/j.actamat.2025.120880"
     },
     "approved": true,
-    "source": "Academic Profile / Publications · 6db2fff"
+    "source": "Academic Profile / Publications · 6db2fff",
+    "portal": true
   },
   {
     "id": "paper-3",
@@ -64,7 +66,8 @@
       "DOI": "https://doi.org/10.1007/s10853-024-10147-z"
     },
     "approved": true,
-    "source": "Academic Profile / Publications · 6db2fff"
+    "source": "Academic Profile / Publications · 6db2fff",
+    "portal": false
   },
   {
     "id": "paper-4",
@@ -86,7 +89,8 @@
       "DOI": "https://doi.org/10.1016/j.jmrt.2024.06.117"
     },
     "approved": true,
-    "source": "Academic Profile / Publications · 6db2fff"
+    "source": "Academic Profile / Publications · 6db2fff",
+    "portal": false
   },
   {
     "id": "paper-5",
@@ -107,7 +111,8 @@
       "DOI": "https://doi.org/10.1016/j.mtcomm.2024.108362"
     },
     "approved": true,
-    "source": "Academic Profile / Publications · 6db2fff"
+    "source": "Academic Profile / Publications · 6db2fff",
+    "portal": false
   },
   {
     "id": "paper-6",
@@ -129,7 +134,8 @@
       "DOI": "https://doi.org/10.3390/met13030458"
     },
     "approved": true,
-    "source": "Academic Profile / Publications · 6db2fff"
+    "source": "Academic Profile / Publications · 6db2fff",
+    "portal": false
   },
   {
     "id": "paper-7",
@@ -151,7 +157,8 @@
       "DOI": "https://doi.org/10.3390/met12091448"
     },
     "approved": true,
-    "source": "Academic Profile / Publications · 6db2fff"
+    "source": "Academic Profile / Publications · 6db2fff",
+    "portal": false
   },
   {
     "id": "paper-8",
@@ -173,6 +180,7 @@
       "DOI": "https://doi.org/10.3390/met12040558"
     },
     "approved": true,
-    "source": "Academic Profile / Publications · 6db2fff"
+    "source": "Academic Profile / Publications · 6db2fff",
+    "portal": false
   }
 ]

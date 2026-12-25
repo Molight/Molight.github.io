@@ -13,6 +13,7 @@ with sync_playwright() as pw:
   for path in ['/','/zh/','/academic/','/academic/publications/','/academic/talks/','/research/','/publications/','/reports/','/software/','/insights/','/collaboration/','/zh/publications/']:
    p.goto(u+path)
    if path in ('/', '/zh/'):
+    assert p.locator('.cover .bio').count()==0
     assert p.locator('main .topic').count()==5
     assert p.locator('main article').count()==0
     assert p.locator('main section').count()==1
@@ -30,13 +31,20 @@ with sync_playwright() as pw:
      assert p.locator('nav').is_visible()
     p.locator('.lang').click()
     assert p.url==u+'/zh/'
-   if path=='/publications/':
-    p.locator('[data-filter=year]').select_option('2025')
-    assert p.locator('article:visible').count()==2
-    p.locator('input').fill('martensitic')
-    assert p.locator('article:visible').count()==1
-    p.locator('[data-filter=area]').select_option('methods')
-    assert p.locator('article:visible').count()==0
+   if path in ['/publications/','/zh/publications/']:
+    assert p.locator('article').count()==2
+    assert [el.inner_text() for el in p.locator('article small').all()]==['Nature Communications · Published','Acta Materialia · Published']
+    p.locator('main a[href="/academic/publications/"]').click()
+    p.wait_for_url(u+'/academic/publications/')
+    assert p.locator('.paper').count()==8
+   if path=='/academic/publications/':
+    expected={r['links']['DOI'] for r in json.loads(Path('content/records.json').read_text(encoding='utf8')) if r['section']=='publications' and r['id'] in {'paper-'+str(i) for i in range(1,9)}}
+    actual=set(p.locator('.paper a[href^="https://doi.org/"]').evaluate_all('els=>els.map(a=>a.href)'))
+    assert len(expected)==8 and expected<=actual
+    p.get_by_role('button',name='2025').click()
+    assert p.locator('.paper:visible').count()==2
+    p.locator('#paper-search').fill('martensitic')
+    assert p.locator('.paper:visible').count()==1
    if path=='/academic/':
     assert 'University of Helsinki' in p.inner_text('body')
     p.locator('a[href="/"]').first.click()
@@ -64,5 +72,5 @@ with sync_playwright() as pw:
   p.wait_for_url(u+'/talks/#'+id,timeout=4500)
   assert p.locator('#'+id).count()==1
  assert not errors,errors
- print('PASS 24 page checks, three viewports and all ten direction links, language, navigation, search/year/area, academic return and 7 redirects')
+ print('PASS 24 page checks, three viewports and all ten direction links, language, navigation, selected papers, full archive search/year, academic return and 7 redirects')
  b.close()

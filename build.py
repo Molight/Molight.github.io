@@ -43,6 +43,8 @@ for r in data:
   if u:link(u)
  if r.get('image') or r.get('animation'):check(r.get('alt'),i)
 for r in data:check(set(r.get('related',[]))<=ids,r['id'])
+# Academic Profile keeps its own complete publication archive.
+data=[r for r in data if r['section']!='publications' or r.get('portal') is True]
 if out.exists():
  check((out/'.generated').exists() and not out.is_symlink(),'Use a clean _site directory')
  shutil.rmtree(out)
@@ -142,8 +144,11 @@ for zh in [False,True]:
  for sec,options in cats.items():
   rows=[r for r in data if r['section']==sec]
   name=nav[sec][zh]
+  if sec=='publications':name=tr('Selected publications','代表性论文')
   body=head(name)
-  if rows:
+  if sec=='publications' and len(rows)<=2:
+   body+=listing(rows)
+  elif rows:
    filters='<input type="search" aria-label="Search" placeholder="'+tr('Search titles, authors, keywords…','搜索标题、作者、关键词…')+'">'
    filters+=select('kind',tr('All types','所有分类'),[(k,k) for k in options])
    filters+=select('year',tr('All years','所有年份'),[(y,y) for y in sorted({r['date'][:4] for r in rows},reverse=True)])
@@ -154,6 +159,8 @@ for zh in [False,True]:
    body+='<p class="intro">'+empty.get(sec,'')+'</p>'
    if sec=='insights':body+='<p>'+ ' · '.join(['原子世界','跨越尺度','科学智能','未来材料','科研思想'] if zh else options)+'</p>'
    body+=A('research',nav['research'][zh])
+  if sec=='publications':
+   body+=f'<p><a href="/academic/publications/">{tr("Full publication list","完整论文列表")} ↗</a></p>'
   if sec=='reports':body+=f'<p><a href="/academic/talks/">{tr("Conference talks & posters","会议报告与海报")} ↗</a></p>'
   page(sec,name,body+'</div>',empty.get(sec,'') if not rows else name+' · Molight')
  for r in data:
@@ -170,7 +177,7 @@ for zh in [False,True]:
   page(item(r),name,body+'</div>',loc(r.get('summary')) or name,r.get('image'))
  name=nav['collaboration'][zh]
  body=head(name,tr('What changes in the material, under which conditions, and how is it measured? These three questions are a starting point for a joint study.','材料发生了什么变化？变化出现在什么条件下？如何测量？我们可以从这三个问题开始讨论合作。'))
- body+=section(tr('Published work','已有研究'),'<p>'+tr('Atomistic studies of radiation resistance, interface structure and irradiation hardening connect defect mechanisms to changes in mechanical properties.','通过抗辐照性能、界面结构与辐照硬化研究，分析微观缺陷如何改变材料力学性能。')+'</p>'+listing([r for r in data if r['id'] in ('paper-1','paper-6')]))
+ body+=section(tr('Published work','已有研究'),'<p>'+tr('These studies examine how phase transformations and periodic interface structures affect radiation resistance.','这两项研究探讨相变和周期性界面结构如何影响材料的抗辐照性能。')+'</p>'+listing([r for r in data if r['id'] in ('paper-1','paper-2')]))
  body+=section(tr('Current research','正在研究'),'<p>'+tr('Linking defect evolution to multiscale predictions of mechanical behavior and evaluating machine learning potentials for changing atomic environments.','研究如何从缺陷演化跨尺度预测力学行为，以及如何评估机器学习势在不同原子环境中的可靠性。')+'</p>')
  body+=section(tr('Open questions for collaboration','合作设想'),'<p>'+tr('Can diffusion explain high-temperature corrosion or degradation in extreme environments? Can AI-assisted screening narrow the experimental search? Potential projects include developing simulation methods and reproducible research software for these questions.','扩散能否解释高温腐蚀或极端环境下的退化？能否用人工智能辅助材料筛选，缩小实验范围？欢迎围绕这些问题共同开发计算方法和可复现的科研软件。')+'</p><a href="mailto:yibindong@sdu.edu.cn">yibindong@sdu.edu.cn ↗</a>')
  page('collaboration',name,body+'</div>')

@@ -1,11 +1,32 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
 import json
 u='http://127.0.0.1:8787'
 topics=json.loads(Path('content/topics.json').read_text(encoding='utf8'))
 records=json.loads(Path('content/records.json').read_text(encoding='utf8'))
 log_rows=sorted((r for r in records if r['section']=='insights'),key=lambda r:r['date'],reverse=True)
 assert [row[0] for row in topics]==['atoms','methods','potentials','experiments','ai']
+paths=[urlsplit(loc.text).path for loc in ET.parse('_site/sitemap.xml').iterfind('.//{*}loc')]
+portal=[path for path in paths if not path.startswith('/academic/')]
+assert '/' in portal and '/zh/' in portal and len(portal)==len(set(portal))
+
+def shared_layout(page):
+ # Body lengths differ, so compare footer positions relative to the footer itself.
+ return page.evaluate('''() => {
+  const region=(tag,selector)=>{
+   const root=document.querySelector(tag), top=root.getBoundingClientRect().top
+   return [root,...root.querySelectorAll(selector)].map(el=>{
+    const {x,y,width,height}=el.getBoundingClientRect(), style=getComputedStyle(el)
+    const border=style.borderBottomWidth==='0px' ? null : style.borderBottom
+    return [x,y-top,width,height,style.backgroundColor,border,style.fontSize]
+   })
+  }
+  return [region('header','.bar,.brand,.brand img,nav,nav a,.lang,button'),
+          getComputedStyle(document.querySelector('nav .active')).color,
+          region('footer','.wrap,a')]
+ }''')
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='msedge')
  p=b.new_page(reduced_motion='reduce')
@@ -68,27 +89,26 @@ with sync_playwright() as pw:
  assert not q.locator('dialog').is_visible() and q.locator('.areas .topic').first.is_visible()
  q.close()
  print('PASS English and Chinese entrance, 5 viewport sizes, mouse, touch, keyboard, reload, language switch, direct link, return, blocked storage, no JS',flush=True)
- for w in [1440,390]:
+ for w in [1440,653,390]:
   p.set_viewport_size(dict(width=w,height=920))
   headers={}
-  for path in ['/','/zh/','/academic/','/academic/publications/','/academic/talks/','/research/','/publications/','/software/','/insights/','/zh/insights/','/zh/research/','/zh/publications/']:
+  for path in sorted(paths):
    p.goto(u+path)
    if not path.startswith('/academic/'):
     prefix='/zh/' if path.startswith('/zh/') else '/'
     log_title='科研日志' if prefix=='/zh/' else 'Research Log'
     brand=p.locator('header .brand')
-    assert brand.text_content()==('' if path==prefix else 'Molight')
+    assert not brand.text_content().strip() and brand.locator('img').evaluate('img=>img.naturalWidth>0'),path
     assert brand.get_attribute('href')==prefix and brand.get_attribute('aria-label')
     footer=p.locator('footer')
     assert 'Molight · Modeling Light' not in footer.inner_text()
     assert not footer.locator(f'a[href="{prefix}"]').count()
     assert footer.locator('a[href="https://github.com/Molight"],a[href="mailto:yibindong@sdu.edu.cn"]').count()==2
-    geometry=p.locator('header .bar,header .brand img,nav a,header .lang,header button').evaluate_all('''els=>els.map(el=>{
-     const {x,y,width,height}=el.getBoundingClientRect()
-     return [x,y,width,height]
-    })''')
+    geometry=shared_layout(p)
     if path==prefix:headers[prefix]=geometry
     assert geometry==headers[prefix],(path,w,geometry,headers[prefix])
+    section=path.removeprefix(prefix).split('/')[0]
+    assert p.locator('nav .active').get_attribute('href')==(prefix+section+'/' if section else prefix)
     assert p.locator('nav a').first.evaluate('el=>parseFloat(getComputedStyle(el).fontSize)')>=17
     assert p.locator('nav a').evaluate_all('els=>els.map(a=>a.pathname)')==[prefix+s for s in ('','research/','publications/','software/','insights/')]+['/academic/']
     assert p.locator(f'nav a[href="{prefix}insights/"]').text_content()==log_title
@@ -117,6 +137,7 @@ with sync_playwright() as pw:
     assert p.locator('.areas .glyph').evaluate_all('els=>els.length===5 && els.every(el=>el.getBBox().width>0)')
     assert p.locator('footer a[href="/academic/"],footer a[href="/feed.xml"]').count()==0
     assert p.locator('.areas h3').first.bounding_box()['y'] < 900
+   if path=='/research/':p.screenshot(path=f"../outputs/research{w}.png",full_page=True)
    if path=="/":p.screenshot(path=f"../outputs/cover{w}.png")
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,path)
    if path in ['/','/zh/','/academic/','/publications/']:
@@ -145,6 +166,7 @@ with sync_playwright() as pw:
     assert 'University of Helsinki' in p.inner_text('body')
     p.locator('a[href="/"]').first.click()
     assert p.url==u+'/'
+ print(f'PASS shared header and footer on {len(portal)} portal pages at 1440, 653 and 390 px',flush=True)
  for path in ['/','/zh/']:
   p.goto(u+path)
   for width in [320,390,560,561,653,850,851,1080,1081,1152,1280,1440,1920]:
@@ -204,5 +226,5 @@ with sync_playwright() as pw:
   p.wait_for_url(u+'/talks/#'+id,timeout=4500)
   assert p.locator('#'+id).count()==1
  assert not errors,errors
- print('PASS 24 page checks, 13 home widths, both research lists, 10 direction links and details, language, navigation, selected papers, archive search/year, academic return, 2 multiscale redirects and 7 talk redirects')
+ print(f'PASS {len(paths)*3} page checks, 13 home widths, both research lists, 10 direction links and details, language, navigation, selected papers, archive search/year, academic return, 2 multiscale redirects and 7 talk redirects')
  b.close()

@@ -14,11 +14,19 @@ with sync_playwright() as pw:
  p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
  for w in [1440,390]:
   p.set_viewport_size(dict(width=w,height=920))
+  headers={}
   for path in ['/','/zh/','/academic/','/academic/publications/','/academic/talks/','/research/','/publications/','/software/','/insights/','/zh/insights/','/zh/research/','/zh/publications/']:
    p.goto(u+path)
    if not path.startswith('/academic/'):
     prefix='/zh/' if path.startswith('/zh/') else '/'
     log_title='科研日志' if prefix=='/zh/' else 'Research Log'
+    geometry=p.locator('header .bar,header .brand,nav a,header .lang,header button').evaluate_all('''els=>els.map(el=>{
+     const {x,y,width,height}=el.getBoundingClientRect()
+     return [x,y,width,height]
+    })''')
+    if path==prefix:headers[prefix]=geometry
+    assert geometry==headers[prefix],(path,w,geometry,headers[prefix])
+    assert p.locator('nav a').first.evaluate('el=>parseFloat(getComputedStyle(el).fontSize)')>=17
     assert p.locator('nav a').evaluate_all('els=>els.map(a=>a.pathname)')==[prefix+s for s in ('','research/','publications/','software/','insights/')]+['/academic/']
     assert p.locator(f'nav a[href="{prefix}insights/"]').text_content()==log_title
     if path==prefix+'insights/':

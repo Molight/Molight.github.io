@@ -1,4 +1,6 @@
 *{box-sizing:border-box}
+/* Keep the same layout width on short pages and long lists. */
+html{overflow-y:scroll}
 body{margin:0;color:#10233a;background:#f9fbfd;font:17px/1.6 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
 a{color:#145883;text-decoration:none}
 a:hover{color:#ad551c}
@@ -7,14 +9,14 @@ header,footer{background:#091a30;color:#f4faff}
 header{border-bottom:1px solid #ffffff24;position:relative;z-index:2}
 .wrap{width:min(90%,1240px);margin:auto}
 .bar,nav,.brand,.heading,footer .wrap,.tags{display:flex;align-items:center;gap:24px}
-.bar{justify-content:space-between;min-height:82px;width:min(94%,1480px)}
+.bar{justify-content:space-between;min-height:74px;width:min(90%,1280px)}
 header a,footer a{color:inherit}
 header a:hover,.active,footer a:hover{color:#ffbf80}
 .brand{font-size:26px;font-weight:650;letter-spacing:-1px;gap:9px}
 .brand img{width:39px}
-nav{font-size:15px;gap:clamp(14px,1.8vw,34px)}
-@media(min-width:1211px){.bar nav{margin-inline-start:auto}}
-.lang{font-size:15px;border-left:1px solid #ffffff55;padding-left:18px}
+nav{margin-inline-start:auto;font-size:17px;gap:clamp(16px,1.5vw,24px)}
+nav a,.lang{white-space:nowrap}
+.lang{font-size:17px;border-left:1px solid #ffffff55;padding-left:18px}
 button{display:none;background:none;color:white;border:none;font:inherit}
 h1,h2,h3,p,figure{margin:0}
 h1,h2,h3{line-height:1.16;letter-spacing:-.035em;text-wrap:pretty}
@@ -53,11 +55,10 @@ html[lang=zh] .directions-title p{font-style:normal}
 .lang{margin-left:auto}
 nav{display:none}
 nav.open{position:absolute;display:grid;top:100%;left:0;width:100%;background:#102944;padding:24px 5%;gap:16px;max-height:75vh;overflow:auto}
-.bar{width:90%}
 }
 
 @media(max-width:850px){
-.bar{min-height:68px;gap:14px}
+.bar{min-height:62px;gap:14px}
 .brand{font-size:23px}
 .brand img{width:32px}
 .topic,article{grid-template-columns:1fr 19px;gap:10px}
@@ -76,12 +77,8 @@ article img{float:none;margin:0;width:100%}
 /* Portal cover */
 .front{background:#fff;color:#0a2038}
 .front header{background:#071528;border-color:#a9d9ff2e}
-.front .bar{width:min(90%,1280px);min-height:74px}
 .front .wrap{max-width:1280px}
-.front nav{gap:clamp(12px,1.4vw,24px)}
-.front nav a{white-space:nowrap}
 .front nav .active{color:#b5ddfd}
-.front .lang{white-space:nowrap}
 .cover{position:relative;isolation:isolate;background:#071528;color:#f8fbff;overflow:hidden}
 .cover .wrap,.directions.wrap{width:min(90%,1280px)}
 .cover figure{position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -120,10 +117,6 @@ article img{float:none;margin:0;width:100%}
 @media(max-width:1080px) and (min-width:561px){
  .front footer .wrap{display:flex;gap:14px;padding-block:24px;justify-content:space-between;font-size:14px}
 }
-@media(min-width:1211px) and (max-width:1360px){
- .front .bar{gap:16px}
- .front nav{font-size:14px;gap:14px}
-}
 @media(max-width:1080px){
  .areas{display:block}
  .directions-title{margin-bottom:18px}
@@ -135,7 +128,6 @@ article img{float:none;margin:0;width:100%}
  .areas .arrow{grid-area:1/3/3/4;margin:0}
 }
 @media(max-width:850px){
- .front .bar{min-height:62px}
  .cover-copy{padding-block:40px}
  .cover figure img{width:72%;object-position:60% center;mask-image:linear-gradient(to right,transparent 5%,#0002 25%,#000 66%)}
  .cover h1{font-size:clamp(48px,8.8vw,72px);margin:11px 0 15px}

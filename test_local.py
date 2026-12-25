@@ -92,6 +92,7 @@ with sync_playwright() as pw:
  for w in [1440,653,390]:
   p.set_viewport_size(dict(width=w,height=920))
   headers={}
+  home_icons={}
   for path in sorted(paths):
    p.goto(u+path)
    if not path.startswith('/academic/'):
@@ -112,6 +113,22 @@ with sync_playwright() as pw:
     assert p.locator('nav a').first.evaluate('el=>parseFloat(getComputedStyle(el).fontSize)')>=17
     assert p.locator('nav a').evaluate_all('els=>els.map(a=>a.pathname)')==[prefix+s for s in ('','research/','publications/','software/','insights/')]+['/academic/']
     assert p.locator(f'nav a[href="{prefix}insights/"]').text_content()==log_title
+    if path in (prefix,prefix+'research/'):
+     icons=p.locator('main .topic').evaluate_all('''links=>links.map(a=>{
+      const icon=a.querySelector('.glyph'),use=icon.querySelector('use')
+      const {width,height}=icon.getBBox()
+      return [a.pathname,use.getAttribute('href'),a.querySelectorAll('.glyph').length,width>0 && height>0]
+     })''')
+     assert len(icons)==5 and all(n==1 and drawn and ref.endswith('#'+row[0]) for (_,ref,n,drawn),row in zip(icons,topics)),(path,icons)
+     if path==prefix:home_icons[prefix]=icons
+     else:
+      assert icons==home_icons[prefix],(path,icons)
+      assert not p.locator('main .topic b').count()
+      assert p.locator('main .topic p').all_text_contents()==[row[3+(prefix=='/zh/')] for row in topics]
+      assert p.locator('main .topic').evaluate_all('''links=>links.every(a=>{
+       const [icon,title,arrow]=['.glyph','h3','.arrow'].map(s=>a.querySelector(s).getBoundingClientRect())
+       return icon.right<title.left && title.right<arrow.left && icon.top<title.bottom && icon.bottom>title.top
+      })'''),(path,w)
     if path==prefix+'insights/':
      assert p.locator('main h1').inner_text()==log_title and p.title()==log_title+' · Molight'
      assert not p.locator('main select,main input,main .filters,main [data-kind]').count()
@@ -137,7 +154,8 @@ with sync_playwright() as pw:
     assert p.locator('.areas .glyph').evaluate_all('els=>els.length===5 && els.every(el=>el.getBBox().width>0)')
     assert p.locator('footer a[href="/academic/"],footer a[href="/feed.xml"]').count()==0
     assert p.locator('.areas h3').first.bounding_box()['y'] < 900
-   if path=='/research/':p.screenshot(path=f"../outputs/research{w}.png",full_page=True)
+   if path in ('/research/','/zh/research/'):
+    p.screenshot(path='../outputs/'+('zh-' if path.startswith('/zh/') else '')+f'research{w}.png',full_page=True)
    if path=="/":p.screenshot(path=f"../outputs/cover{w}.png")
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,path)
    if path in ['/','/zh/','/academic/','/publications/']:

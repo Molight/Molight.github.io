@@ -8,7 +8,7 @@
 
 首页封面从上到下为 MOLIGHT、MODELING LIGHT 和当前语言的标语。第二行用橙色突出 MO 与 LIGHT，中文首页在同一行保留“模拟之光”。
 
-首页五个入口等宽，标题按词组分两行，断行位置由 build.py 的 home_breaks 指定。标题和详情来自 content/topics.json，首页短句独立维护在 content/summaries.json，键为相同方向标识，数组顺序为英文、中文。portal/symbols.svg 存放对应图标。方向详情与学术名片独立维护。首页封面不重复放置研究和学术名片按钮，保留顶部导航和方向区锚点 #directions，老书签 #research 仍指向名片。
+首页五个入口等宽，标题按词组分两行，断行位置由 build.py 的 home_breaks 指定。标题和详情来自 content/topics.json，首页短句独立维护在 content/summaries.json，键为相同方向标识，数组顺序为英文、中文。首页与科学研究列表页共用 build.py 的 topic 函数，按方向标识引用 portal/symbols.svg 中同一图标，列表页不再显示序号。方向详情与学术名片独立维护。首页封面不重复放置研究和学术名片按钮，保留顶部导航和方向区锚点 #directions，老书签 #research 仍指向名片。
 
 五个入口按 content/topics.json 的顺序显示。原子尺度物理机制（atoms）、计算方法与多尺度模拟（methods）、机器学习势函数（potentials）、实验驱动的材料建模（experiments）、人工智能辅助科研（ai）。多尺度模拟归入计算方法，原有中英文 research/scales/ 链接会跳转到相应语言的 research/methods/。添加成果时，势函数的训练和验证归入第三项，人工智能辅助材料筛选和实验规划归入第五项。
 

@@ -93,9 +93,6 @@ def card(r):
  return f"""<article data-search="{hay}" data-kind="{e(r['category'])}" data-year="{r['date'][:4]}" data-area="{' '.join(r['topics'])}" data-status="{e(r.get('status',''))}">
  <time>{r['date']}</time><div>{pic}<small>{e(meta)}</small><h3><a href="{url(item(r))}">{title(r)}</a></h3><p>{authors}</p></div><span>↗</span></article>"""
 def listing(rows):return ''.join(map(card,rows))
-def topic(t,n):
- return f'<a class="topic" href="{url("research/"+t[0])}"><b>0{n}</b><div><h3>{e(t[1+zh])}</h3><p>{e(t[3+zh])}</p></div><span>↗</span></a>'
-def areas():return ''.join(topic(t,n) for n,t in enumerate(topics,1))
 # Only the homepage uses a fixed phrase break. Keep the original titles in topics.json.
 home_breaks={
  'atoms':('Atomistic','原子尺度'),
@@ -104,16 +101,19 @@ home_breaks={
  'experiments':('Experiment-driven','实验驱动的'),
  'ai':('AI','人工智能'),
 }
-def home_topic(t):
+def topic(t,*,home=False):
  code=t[0]
- first=home_breaks[code][zh]
  label=t[1+zh]
- second=label.removeprefix(first).strip()
- check(label.startswith(first) and second, 'Review homepage line break for '+code)
+ heading=e(label)
+ if home:
+  first=home_breaks[code][zh]
+  second=label.removeprefix(first).strip()
+  check(label.startswith(first) and second, 'Review homepage line break for '+code)
+  heading=f'{e(first)}<br>{e(second)}'
  return f"""<a class="topic" href="{url('research/'+code)}">
    <svg class="glyph" aria-hidden="true" viewBox="0 0 64 56"><use href="/symbols.svg?v=fields3#{code}"/></svg>
-   <h3 aria-label="{e(label)}">{e(first)}<br>{e(second)}</h3>
-   <p>{e(summaries[code][zh])}</p>
+   <h3 aria-label="{e(label)}">{heading}</h3>
+   <p>{e(summaries[code][zh] if home else t[3+zh])}</p>
    <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg>
  </a>"""
 def entrance():
@@ -162,7 +162,7 @@ def page(key,name,body,desc='',image=''):
  <title>{name} · Molight</title><meta name="description" content="{desc}"><link rel="canonical" href="{base+path}">
  <link rel="alternate" hreflang="en" href="{base+url(key,False)}"><link rel="alternate" hreflang="zh" href="{base+url(key,True)}">
  <meta property="og:title" content="{name} · Molight"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{base+path}"><meta property="og:image" content="{e(share)}">
- <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=shared3"><script defer src="/portal.js?v=entrance1"></script></head>
+ <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=topics4"><script defer src="/portal.js?v=entrance1"></script></head>
  <body class="{'front' if not key else 'detail'}">{entrance() if not key else ''}
  <header><div class="wrap bar">
    <a href="{url('')}" class="brand" aria-label="{tr('Molight home','模拟之光首页')}"><img src="/mark.svg?v=atoms" alt=""></a>
@@ -188,10 +188,10 @@ for zh in [False,True]:
  </div>
  <section class="wrap directions" id="directions" aria-labelledby="areas-title">
    <div class="directions-title"><h2 id="areas-title">{tr('Research areas','研究方向')}</h2><p>{tr('From Atoms to Applications.','从原子到应用。')}</p></div>
-   <div class="areas">{''.join(home_topic(t) for t in topics)}</div>
+   <div class="areas">{''.join(topic(t,home=True) for t in topics)}</div>
  </section>"""
  page('',tr('Modeling Light','模拟之光'),home,image='/surface.webp')
- page('research',nav['research'][zh],head(nav['research'][zh])+areas()+'</div>')
+ page('research',nav['research'][zh],head(nav['research'][zh])+''.join(map(topic,topics))+'</div>')
  # Multiscale modeling now belongs to computational methods. Keep old bookmarks working.
  methods_url=url('research/methods')
  put(url('research/scales'),f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{e(fields["methods"][1+zh])}</title><link rel="canonical" href="{base+methods_url}"><meta http-equiv="refresh" content="0;url={methods_url}">{A("research/methods",fields["methods"][1+zh])}</html>')

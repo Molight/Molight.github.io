@@ -129,7 +129,7 @@ def page(key,name,body,desc='',image=''):
  <title>{name} · Molight</title><meta name="description" content="{desc}"><link rel="canonical" href="{base+path}">
  <link rel="alternate" hreflang="en" href="{base+url(key,False)}"><link rel="alternate" hreflang="zh" href="{base+url(key,True)}">
  <meta property="og:title" content="{name} · Molight"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{base+path}"><meta property="og:image" content="{e(share)}">
- <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=fields3"><script defer src="/portal.js"></script></head>
+ <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=nav4"><script defer src="/portal.js"></script></head>
  <body class="{'front' if not key else 'detail'}"><header><div class="wrap bar"><a href="{url('')}" class="brand"><img src="/mark.svg?v=atoms" alt="">Molight</a><nav id="nav">{links}</nav><a class="lang" href="{url(key,not zh)}">{tr('中文','EN')}</a><button aria-controls="nav" aria-expanded="false">{tr('Menu','菜单')} ☰</button></div></header>
  <main>{body}</main><footer><div class="wrap"><a href="{url('')}">Molight · Modeling Light</a>{socials}<a href="mailto:yibindong@sdu.edu.cn">yibindong@sdu.edu.cn</a></div></footer></body></html>""")
 def head(name,desc='',parent=''):

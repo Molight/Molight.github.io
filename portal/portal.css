@@ -13,6 +13,7 @@ header a:hover,.active,footer a:hover{color:#ffbf80}
 .brand{font-size:26px;font-weight:650;letter-spacing:-1px;gap:9px}
 .brand img{width:39px}
 nav{font-size:15px;gap:clamp(14px,1.8vw,34px)}
+@media(min-width:1211px){.bar nav{margin-inline-start:auto}}
 .lang{font-size:15px;border-left:1px solid #ffffff55;padding-left:18px}
 button{display:none;background:none;color:white;border:none;font:inherit}
 h1,h2,h3,p,figure{margin:0}

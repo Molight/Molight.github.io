@@ -12,7 +12,7 @@ header{border-bottom:1px solid #ffffff24;position:relative;z-index:2}
 .bar{justify-content:space-between;min-height:74px;width:min(90%,1280px)}
 header a,footer a{color:inherit}
 header a:hover,.active,footer a:hover{color:#ffbf80}
-.brand{font-size:26px;font-weight:650;letter-spacing:-1px;gap:9px}
+.brand{font-size:26px;font-weight:650;letter-spacing:-1px;gap:9px;min-width:44px;min-height:44px}
 .brand img{width:39px}
 nav{margin-inline-start:auto;font-size:17px;gap:clamp(16px,1.5vw,24px)}
 nav a,.lang{white-space:nowrap}
@@ -143,9 +143,10 @@ html:has(.entrance[open]){overflow:hidden}
 .cover figure{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .cover figure img{display:block;position:absolute;right:0;top:0;height:100%;width:72%;object-fit:cover;object-position:center 48%;mask-image:linear-gradient(to right,transparent 0%,#0009 18%,#000 40%)}
 .cover-copy{padding-block:clamp(40px,3.35vw,68px) clamp(44px,3.8vw,72px)}
-.eyebrow{display:flex;align-items:center;gap:14px;text-transform:uppercase;font-size:13px;font-weight:600;letter-spacing:.28em;color:#b4daf9}
-.eyebrow:before{content:"";width:32px;height:2px;background:#f6a24d}
-.cover h1{font:600 clamp(64px,7.2vw,106px)/1 Arial,sans-serif;letter-spacing:-.055em;margin:13px 0 20px -.045em}
+.cover h1{font:600 clamp(64px,7.2vw,106px)/1 Arial,sans-serif;letter-spacing:-.055em;margin-left:-.045em}
+.name-origin{margin:8px 0 clamp(20px,1.9vw,30px);color:#bad6ed;font-size:clamp(16px,1.4vw,22px);line-height:1.3;font-weight:500;letter-spacing:.06em}
+.name-origin span{white-space:nowrap;letter-spacing:.17em;text-transform:uppercase}
+.name-origin b{color:#ffb459;font-weight:700}
 .motto{font:400 clamp(26px,2.6vw,41px)/1.16 Georgia,"Times New Roman",serif;letter-spacing:-.022em}
 :lang(zh) .motto{font-family:"Songti SC",SimSun,serif;letter-spacing:.01em;line-height:1.5}
 .arrow{width:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
@@ -189,8 +190,8 @@ html:has(.entrance[open]){overflow:hidden}
 @media(max-width:850px){
  .cover-copy{padding-block:40px}
  .cover figure img{width:72%;object-position:60% center;mask-image:linear-gradient(to right,transparent 5%,#0002 25%,#000 66%)}
- .cover h1{font-size:clamp(48px,8.8vw,72px);margin:11px 0 15px}
- .eyebrow{font-size:11.5px;gap:10px}
+ .cover h1{font-size:clamp(48px,8.8vw,72px)}
+ .name-origin{font-size:15px;margin:6px 0 18px}
  .motto{font-size:clamp(22px,3.4vw,28px)}
  .directions{padding-block:28px 38px}
  .directions-title{gap:8px}
@@ -204,7 +205,8 @@ html:has(.entrance[open]){overflow:hidden}
 @media(max-width:560px){
  .cover-copy{padding:32px 0 142px}
  .cover figure img{width:100%;height:185px;top:auto;bottom:0;object-position:65% 44%;mask-image:linear-gradient(transparent,#0001 24%,#000 54%,#000 80%,#0005)}
- .cover h1{font-size:clamp(49px,13.6vw,66px);margin:10px 0 13px}
+ .cover h1{font-size:clamp(49px,13.6vw,66px)}
+ .name-origin{font-size:clamp(13px,3.65vw,16px);margin:6px 0 16px}
  .motto{font-size:clamp(22px,5.9vw,27px)}
  .directions-title{display:block;margin-bottom:16px}
  .directions-title p{margin-top:4px;font-size:16px}

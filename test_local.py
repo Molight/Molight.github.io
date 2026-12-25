@@ -76,7 +76,10 @@ with sync_playwright() as pw:
    if not path.startswith('/academic/'):
     prefix='/zh/' if path.startswith('/zh/') else '/'
     log_title='科研日志' if prefix=='/zh/' else 'Research Log'
-    geometry=p.locator('header .bar,header .brand,nav a,header .lang,header button').evaluate_all('''els=>els.map(el=>{
+    brand=p.locator('header .brand')
+    assert brand.text_content()==('' if path==prefix else 'Molight')
+    assert brand.get_attribute('href')==prefix and brand.get_attribute('aria-label')
+    geometry=p.locator('header .bar,header .brand img,nav a,header .lang,header button').evaluate_all('''els=>els.map(el=>{
      const {x,y,width,height}=el.getBoundingClientRect()
      return [x,y,width,height]
     })''')
@@ -93,6 +96,15 @@ with sync_playwright() as pw:
      if not log_rows:
       assert list(filter(None,p.locator('main').inner_text().splitlines()))==[log_title,'目前暂无公开日志。' if prefix=='/zh/' else 'No entries have been published yet.']
    if path in ('/', '/zh/'):
+    assert p.locator('.cover h1').text_content()=='MOLIGHT'
+    origin=p.locator('.cover h1 + .name-origin span')
+    assert origin.text_content()=='Modeling Light'
+    assert origin.locator('b').all_text_contents()==['Mo','Light']
+    assert origin.evaluate('''el=>{
+     const [mo,light]=el.querySelectorAll('b')
+     return getComputedStyle(mo).color===getComputedStyle(light).color &&
+            getComputedStyle(mo).color!==getComputedStyle(el).color
+    }''')
     assert p.locator('.cover .bio').count()==0
     assert p.locator('main .topic').count()==5
     assert p.locator('main article').count()==0
@@ -133,6 +145,12 @@ with sync_playwright() as pw:
   p.goto(u+path)
   for width in [320,390,560,561,653,850,851,1080,1081,1152,1280,1440,1920]:
    p.set_viewport_size(dict(width=width,height=900))
+   assert p.locator('.name-origin').evaluate('''el=>{
+    const box=el.getBoundingClientRect()
+    return box.top>=el.previousElementSibling.getBoundingClientRect().bottom &&
+           box.bottom<=el.nextElementSibling.getBoundingClientRect().top &&
+           el.scrollWidth<=el.clientWidth && box.height<=parseFloat(getComputedStyle(el).lineHeight)+1
+   }'''),(width,path)
    sizes=p.locator('.areas .topic').evaluate_all('''cards=>cards.map(c=>{
     const h=c.querySelector('h3'), box=h.getBoundingClientRect()
     return [c.getBoundingClientRect().width,box.width,box.height/parseFloat(getComputedStyle(h).lineHeight),

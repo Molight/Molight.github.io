@@ -20,6 +20,8 @@ def link(url):
  return e(url)
 topics=read('topics')
 fields={t[0]:t for t in topics}
+summaries=read('summaries')
+check(fields.keys()==summaries.keys() and all(len(pair)==2 and all(pair) for pair in summaries.values()),'Check bilingual home summaries')
 cats=read('categories')
 social=read('social')
 data=sorted(read('records'),key=lambda x:x['date'],reverse=True)
@@ -47,7 +49,7 @@ if out.exists():
 put('.generated','Molight')
 shutil.copytree('homepage/academic',out/'academic')
 for file in ['profile.jpg','favicon.svg','style.css','app.js']:shutil.copy(out/'academic'/file,out/file)
-for file in ['mark.svg','portal.css','portal.js']:shutil.copy('portal/'+file,out/file)
+for file in ['mark.svg','portal.css','portal.js','surface.webp','symbols.svg']:shutil.copy('portal/'+file,out/file)
 for r in data:
  for u in [*r['links'].values(),r.get('image'),r.get('animation')]:
   if u and u.startswith('/media/'):
@@ -83,6 +85,14 @@ def listing(rows):return ''.join(map(card,rows))
 def topic(t,n):
  return f'<a class="topic" href="{url("research/"+t[0])}"><b>0{n}</b><div><h3>{e(t[1+zh])}</h3><p>{e(t[3+zh])}</p></div><span>↗</span></a>'
 def areas():return ''.join(topic(t,n) for n,t in enumerate(topics,1))
+def home_topic(t):
+ code=t[0]
+ return f"""<a class="topic" href="{url('research/'+code)}">
+   <svg class="glyph" aria-hidden="true" viewBox="0 0 64 56"><use href="/symbols.svg#{code}"/></svg>
+   <h3>{e(t[1+zh])}</h3>
+   <p>{e(summaries[code][zh])}</p>
+   <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg>
+ </a>"""
 def page(key,name,body,desc='',image=''):
  path=url(key)
  urls.append(path)
@@ -97,8 +107,8 @@ def page(key,name,body,desc='',image=''):
  <title>{name} · Molight</title><meta name="description" content="{desc}"><link rel="canonical" href="{base+path}">
  <link rel="alternate" hreflang="en" href="{base+url(key,False)}"><link rel="alternate" hreflang="zh" href="{base+url(key,True)}">
  <meta property="og:title" content="{name} · Molight"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{base+path}"><meta property="og:image" content="{e(share)}">
- <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/portal.css"><script defer src="/portal.js"></script></head>
- <body><header><div class="wrap bar"><a href="{url('')}" class="brand"><img src="/mark.svg" alt="">Molight</a><nav id="nav">{links}</nav><a class="lang" href="{url(key,not zh)}">{tr('中文','EN')}</a><button aria-controls="nav" aria-expanded="false">{tr('Menu','菜单')} ☰</button></div></header>
+ <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/portal.css?v=surface1"><script defer src="/portal.js"></script></head>
+ <body class="{'front' if not key else 'detail'}"><header><div class="wrap bar"><a href="{url('')}" class="brand"><img src="/mark.svg" alt="">Molight</a><nav id="nav">{links}</nav><a class="lang" href="{url(key,not zh)}">{tr('中文','EN')}</a><button aria-controls="nav" aria-expanded="false">{tr('Menu','菜单')} ☰</button></div></header>
  <main>{body}</main><footer><div class="wrap"><a href="{url('')}">Molight · Modeling Light</a>{socials}<a href="mailto:yibindong@sdu.edu.cn">yibindong@sdu.edu.cn</a></div></footer></body></html>""")
 def head(name,desc='',parent=''):
  return f'<div class="wrap inner">'+(A(parent,nav[parent][zh]) if parent else '')+f'<h1>{e(name)}</h1><p class="intro">{e(desc)}</p>'
@@ -107,14 +117,26 @@ def select(key,label,pairs):
 for zh in [False,True]:
  lang=tr('en','zh')
  intro=tr('Molight is Yibin Dong’s research portal for computational materials science, multiscale modeling and AI.','模拟之光是董怡斌的个人科研门户，聚焦计算材料科学、多尺度模拟与科学智能。')
- home=f"""<div class="hero"><div class="wrap lead"><div><label>MODELING LIGHT</label><h1>MOLIGHT</h1>
- <h2>{tr('Illuminating the Unknown<br>through Modeling.','以模拟之光，照亮未知。')}</h2>
- <p>{tr('以模拟之光，照亮未知。','Illuminating the Unknown through Modeling.')}</p>
- <div class="actions"><a href="{url('research')}">{tr('Explore research','探索研究')} →</a>{A('academic',nav['academic'][zh])}</div></div>
- <figure><img src="/lattice.svg" alt="{tr('Illustrative lattice with a shifted plane','带有错移面的晶格示意图')}"><figcaption>{tr('Schematic · Lattice displacement','示意图 · 晶格错移')}</figcaption></figure></div></div>
- <div class="wrap"><div class="mission"><h2>From Atoms to Applications.</h2><p>{intro}</p></div>"""
- home+=section(nav['research'][zh],areas(),A('collaboration',nav['collaboration'][zh]))+'</div>'
- page('',tr('Modeling Light','模拟之光'),home)
+ home=f"""<div class="cover">
+   <figure><img src="/surface.webp" width="2240" height="1280" fetchpriority="high" alt="{tr('Schematic of a curved atomic lattice','弯曲晶格示意图')}">
+     <figcaption>{tr('Atomic lattice · Schematic','原子晶格 · 示意图')}</figcaption>
+   </figure>
+   <div class="wrap cover-copy">
+     <div class="eyebrow">{tr('Modeling Light','Modeling Light · 模拟之光')}</div>
+     <h1>MOLIGHT</h1>
+     <p class="motto">{tr('Illuminating the Unknown<br>through Modeling.','以模拟之光，照亮未知。')}</p>
+     <p class="bio">{tr('Computational materials research by Yibin Dong.','董怡斌的计算材料学研究门户')}</p>
+     <div class="cover-links">
+       <a href="#directions">{tr('Explore research','探索研究')} <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+       {A('academic',nav['academic'][zh])}
+     </div>
+   </div>
+ </div>
+ <section class="wrap directions" id="directions" aria-labelledby="areas-title">
+   <div class="directions-title"><h2 id="areas-title">{tr('Research areas','研究方向')}</h2><p>{tr('From Atoms to Applications.','从原子到应用。')}</p></div>
+   <div class="areas">{''.join(home_topic(t) for t in topics)}</div>
+ </section>"""
+ page('',tr('Modeling Light','模拟之光'),home,image='/surface.webp')
  page('research',nav['research'][zh],head(nav['research'][zh])+areas()+'</div>')
  for t in topics:
   rows=[r for r in data if t[0] in r['topics']]

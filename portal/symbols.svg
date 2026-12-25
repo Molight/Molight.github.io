@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Symbol coordinates share a 64 x 56 viewBox. -->
+  <symbol id="atoms" viewBox="0 0 64 56">
+    <path d="M10 16 32 4l22 12v24L32 52 10 40ZM10 16l22 12 22-12M32 28v24M32 4v24M10 40l22-12 22 12"/>
+    <g fill="white"><circle cx="10" cy="16" r="4"/><circle cx="32" cy="4" r="3"/><circle cx="54" cy="16" r="4"/><circle cx="54" cy="40" r="4"/><circle cx="32" cy="52" r="3"/><circle cx="10" cy="40" r="4"/></g>
+    <circle cx="32" cy="28" r="6" fill="#f0a052" stroke="none"/>
+  </symbol>
+  <symbol id="scales" viewBox="0 0 64 56">
+    <path d="m5 38 27 14 27-14-10-5M5 38l10-5M5 28l27 14 27-14-10-5M5 28l10-5"/>
+    <path fill="#e4f1fb" d="m5 18 27 14 27-14L32 4Z"/>
+    <path d="m14 13 27 14M23 9l27 14m-36 0L41 9M23 27l27-14" stroke-width="1.2"/>
+    <path d="m23 18 9 4.7 9-4.7-9-4.7Z" fill="#f0a052" stroke="none"/>
+  </symbol>
+  <symbol id="potentials" viewBox="0 0 64 56">
+    <path d="M6 5v44h53M10 4c3 20 6 37 15 37S37 15 59 15" />
+    <path stroke-dasharray="2 4" d="M25 41v8M6 15h53" opacity=".65"/>
+    <g fill="white"><circle cx="13" cy="21" r="3"/><circle cx="37" cy="28" r="3"/><circle cx="51" cy="16" r="3"/></g>
+    <circle cx="25" cy="41" r="5" fill="#f0a052" stroke="none"/>
+  </symbol>
+  <symbol id="methods" viewBox="0 0 64 56">
+    <path d="M9 14 32 5 55 17 32 28 9 14l23 37 23-34M9 41 32 28l23 12L32 51 9 41 32 5l23 35" stroke-width="1.5"/>
+    <g fill="white"><circle cx="9" cy="14" r="4"/><circle cx="9" cy="41" r="4"/><circle cx="32" cy="5" r="4"/><circle cx="32" cy="51" r="4"/><circle cx="55" cy="17" r="4"/><circle cx="55" cy="40" r="4"/></g>
+    <circle cx="32" cy="28" r="5.5" fill="#f0a052" stroke="none"/>
+  </symbol>
+  <symbol id="experiments" viewBox="0 0 64 56">
+    <path d="M4 45h56M5 35c11-1 14-4 16-14S25 4 28 13s4 20 9 20c6 0 7-18 10-15s3 17 13 17"/>
+    <g fill="#f0a052" stroke="none"><circle cx="8" cy="30" r="2.5"/><circle cx="16" cy="35" r="2.5"/><circle cx="21" cy="18" r="2.5"/><circle cx="26" cy="6" r="2.5"/><circle cx="32" cy="30" r="2.5"/><circle cx="40" cy="36" r="2.5"/><circle cx="46" cy="21" r="2.5"/><circle cx="50" cy="25" r="2.5"/><circle cx="57" cy="38" r="2.5"/></g>
+  </symbol>
+</svg>

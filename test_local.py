@@ -16,6 +16,10 @@ with sync_playwright() as pw:
     assert p.locator('main .topic').count()==5
     assert p.locator('main article').count()==0
     assert p.locator('main section').count()==1
+    assert p.locator('.cover img').evaluate('img=>img.naturalWidth>0')
+    assert p.locator('.areas .glyph').evaluate_all('els=>els.length===5 && els.every(el=>el.getBBox().width>0)')
+    assert p.locator('footer a[href="/academic/"],footer a[href="/feed.xml"]').count()==0
+    assert p.locator('.areas h3').first.bounding_box()['y'] < 900
    if path=="/":p.screenshot(path=f"../outputs/cover{w}.png")
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,path)
    if path in ['/','/zh/','/academic/','/publications/']:
@@ -37,6 +41,16 @@ with sync_playwright() as pw:
     assert 'University of Helsinki' in p.inner_text('body')
     p.locator('a[href="/"]').first.click()
     assert p.url==u+'/'
+ for path in ['/','/zh/']:
+  p.set_viewport_size(dict(width=653,height=729))
+  p.goto(u+path)
+  assert p.locator('.areas h3').first.bounding_box()['y'] < 650
+  p.locator('.cover-links a').first.click()
+  assert p.url==u+path+'#directions'
+  for j,code in enumerate(['atoms','scales','potentials','methods','experiments']):
+   p.locator('.areas .topic').nth(j).click()
+   p.wait_for_url(u+path+'research/'+code+'/')
+   p.go_back()
  for key in ['about','activity','research','publications','contact']:
   p.goto(u+'/#'+key)
   p.wait_for_url(u+'/academic/#'+key,timeout=5000)
@@ -46,5 +60,5 @@ with sync_playwright() as pw:
   p.wait_for_url(u+'/talks/#'+id,timeout=4500)
   assert p.locator('#'+id).count()==1
  assert not errors,errors
- print('PASS 24 page checks, two viewports, language, navigation, search/year/area, academic return and 7 redirects')
+ print('PASS 24 page checks, three viewports and all ten direction links, language, navigation, search/year/area, academic return and 7 redirects')
  b.close()

@@ -99,7 +99,7 @@ def page(key,name,body,desc='',image=''):
  <meta property="og:title" content="{name} · Molight"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{base+path}"><meta property="og:image" content="{e(share)}">
  <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/portal.css"><script defer src="/portal.js"></script></head>
  <body><header><div class="wrap bar"><a href="{url('')}" class="brand"><img src="/mark.svg" alt="">Molight</a><nav id="nav">{links}</nav><a class="lang" href="{url(key,not zh)}">{tr('中文','EN')}</a><button aria-controls="nav" aria-expanded="false">{tr('Menu','菜单')} ☰</button></div></header>
- <main>{body}</main><footer><div class="wrap"><a href="{url('')}">Molight · Modeling Light</a>{A('academic',nav['academic'][zh])}{socials}<a href="/feed.xml">RSS</a><a href="mailto:yibindong@sdu.edu.cn">yibindong@sdu.edu.cn</a></div></footer></body></html>""")
+ <main>{body}</main><footer><div class="wrap"><a href="{url('')}">Molight · Modeling Light</a>{A('academic',nav['academic'][zh])}{socials}<a href="mailto:yibindong@sdu.edu.cn">yibindong@sdu.edu.cn</a></div></footer></body></html>""")
 def head(name,desc='',parent=''):
  return f'<div class="wrap inner">'+(A(parent,nav[parent][zh]) if parent else '')+f'<h1>{e(name)}</h1><p class="intro">{e(desc)}</p>'
 def select(key,label,pairs):

@@ -79,6 +79,10 @@ with sync_playwright() as pw:
     brand=p.locator('header .brand')
     assert brand.text_content()==('' if path==prefix else 'Molight')
     assert brand.get_attribute('href')==prefix and brand.get_attribute('aria-label')
+    footer=p.locator('footer')
+    assert 'Molight · Modeling Light' not in footer.inner_text()
+    assert not footer.locator(f'a[href="{prefix}"]').count()
+    assert footer.locator('a[href="https://github.com/Molight"],a[href="mailto:yibindong@sdu.edu.cn"]').count()==2
     geometry=p.locator('header .bar,header .brand img,nav a,header .lang,header button').evaluate_all('''els=>els.map(el=>{
      const {x,y,width,height}=el.getBoundingClientRect()
      return [x,y,width,height]

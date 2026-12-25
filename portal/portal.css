@@ -85,7 +85,6 @@ article img{float:none;margin:0;width:100%}
 .cover .wrap,.directions.wrap{width:min(90%,1280px)}
 .cover figure{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .cover figure img{display:block;position:absolute;right:0;top:0;height:100%;width:72%;object-fit:cover;object-position:center 48%;mask-image:linear-gradient(to right,transparent 0%,#0009 18%,#000 40%)}
-.cover figcaption{position:absolute;right:max(5%,(100% - 1280px)/2);bottom:18px;color:#d5e7fa;font:13px/1.3 "Segoe UI",sans-serif;letter-spacing:.045em;text-shadow:0 1px 4px #071528}
 .cover-copy{padding-block:clamp(40px,3.35vw,68px) clamp(44px,3.8vw,72px)}
 .eyebrow{display:flex;align-items:center;gap:14px;text-transform:uppercase;font-size:13px;font-weight:600;letter-spacing:.28em;color:#b4daf9}
 .eyebrow:before{content:"";width:32px;height:2px;background:#f6a24d}
@@ -141,7 +140,6 @@ article img{float:none;margin:0;width:100%}
  .cover h1{font-size:clamp(48px,8.8vw,72px);margin:11px 0 15px}
  .eyebrow{font-size:11.5px;gap:10px}
  .motto{font-size:clamp(22px,3.4vw,28px)}
- .cover figcaption{font-size:11px;bottom:13px}
  .directions{padding-block:28px 38px}
  .directions-title{gap:8px}
  .directions-title h2{font-size:27px}
@@ -154,7 +152,6 @@ article img{float:none;margin:0;width:100%}
 @media(max-width:560px){
  .cover-copy{padding:32px 0 142px}
  .cover figure img{width:100%;height:185px;top:auto;bottom:0;object-position:65% 44%;mask-image:linear-gradient(transparent,#0001 24%,#000 54%,#000 80%,#0005)}
- .cover figcaption{font-size:10px;bottom:8px}
  .cover h1{font-size:clamp(49px,13.6vw,66px);margin:10px 0 13px}
  .motto{font-size:clamp(22px,5.9vw,27px)}
  .directions-title{display:block;margin-bottom:16px}

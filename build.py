@@ -133,7 +133,6 @@ for zh in [False,True]:
  intro=tr('Molight is Yibin Dong’s research portal for computational materials science, multiscale modeling and AI.','模拟之光是董怡斌的个人科研门户，聚焦计算材料科学、多尺度模拟与科学智能。')
  home=f"""<div class="cover">
    <figure><img src="/surface.webp" width="2240" height="1280" fetchpriority="high" alt="{tr('Schematic of a curved atomic lattice','弯曲晶格示意图')}">
-     <figcaption>{tr('Atomic lattice · Schematic','原子晶格 · 示意图')}</figcaption>
    </figure>
    <div class="wrap cover-copy">
      <div class="eyebrow">{tr('Modeling Light','Modeling Light · 模拟之光')}</div>

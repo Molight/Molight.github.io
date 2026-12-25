@@ -64,7 +64,7 @@ put('talks/',(out/'academic/talks/index.html').read_text(encoding='utf8').replac
 for slug,anchor in read('redirects').items():
  check(re.fullmatch('[a-z0-9-]+',slug) and f'id="{anchor}"' in (out/'talks/index.html').read_text(encoding='utf8'),slug)
  put('talks/'+slug+'/',f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/talks/#{anchor}"><a href="/talks/#{anchor}">View talk</a>')
-nav={'':('Home','首页'),'research':('Research','科学研究'),'publications':('Publications','科研论文'),'software':('Software & Models','软件与模型'),'reports':('Technical Reports','技术报告'),'insights':('Insights','科研洞察'),'collaboration':('Collaboration','科研合作'),'academic':('Academic Profile','学术名片')}
+nav={'':('Home','首页'),'research':('Research','科学研究'),'publications':('Publications','科研论文'),'software':('Software & Models','软件与模型'),'insights':('Research Log','科研日志'),'academic':('Academic Profile','学术名片')}
 urls=['/academic/','/academic/publications/','/academic/talks/']
 def tr(a,b):return b if zh else a
 def loc(x):
@@ -151,10 +151,11 @@ for zh in [False,True]:
  put(url('research/scales'),f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{e(fields["methods"][1+zh])}</title><link rel="canonical" href="{base+methods_url}"><meta http-equiv="refresh" content="0;url={methods_url}">{A("research/methods",fields["methods"][1+zh])}</html>')
  for t in topics:
   rows=[r for r in data if t[0] in r['topics']]
-  page('research/'+t[0],t[1+zh],head(t[1+zh],t[3+zh],'research')+section(tr('Related work','相关成果'),listing(rows) or A('collaboration',tr('Discuss this research direction','探讨这一研究方向')),A('publications',nav['publications'][zh]))+'</div>',t[3+zh])
+  publications=A('publications',nav['publications'][zh])
+  related=section(tr('Related work','相关成果'),listing(rows),publications) if rows else publications
+  page('research/'+t[0],t[1+zh],head(t[1+zh],t[3+zh],'research')+related+'</div>',t[3+zh])
  empty={'software':tr('This catalogue will document research software, algorithms and interatomic potentials, including versions, licenses and validation cases. No public releases are listed yet.','本栏目将记录科研软件、算法与原子间势的版本、许可和验证案例。目前暂无公开项目。'),
- 'reports':tr('Technical reviews and annual reports will appear here. Conference presentations and posters are available in the academic archive.','本栏目用于发布技术调研和年度报告。会议报告与海报请查阅学术档案。'),
- 'insights':tr('Research notes on atomic mechanisms, modeling across scales and the role of AI in materials science. No articles have been posted yet.','从原子机制到跨尺度建模，探讨人工智能在材料研究中的作用。目前暂无公开文章。')}
+ 'insights':tr('Notes on simulations, experiments and open questions in materials research. No entries have been published yet.','记录材料研究中的模拟、实验与待解问题。目前暂无公开日志。')}
  for sec,options in cats.items():
   rows=[r for r in data if r['section']==sec]
   name=nav[sec][zh]
@@ -175,7 +176,6 @@ for zh in [False,True]:
    body+=A('research',nav['research'][zh])
   if sec=='publications':
    body+=f'<p><a href="/academic/publications/">{tr("Full publication list","完整论文列表")} ↗</a></p>'
-  if sec=='reports':body+=f'<p><a href="/academic/talks/">{tr("Conference talks & posters","会议报告与海报")} ↗</a></p>'
   page(sec,name,body+'</div>',empty.get(sec,'') if not rows else name+' · Molight')
  for r in data:
   name=loc(r['title'])
@@ -189,12 +189,6 @@ for zh in [False,True]:
   body+='<div class="tags">'+''.join(f'<a href="{link(v)}" '+('download ' if k=='PDF' and v.startswith('/') else '')+f'>{e(k)} ↗</a>' for k,v in r['links'].items() if v)+'</div>'
   if r.get('related'):body+=section(tr('Related work','相关成果'),listing([q for q in data if q['id'] in r['related']]))
   page(item(r),name,body+'</div>',loc(r.get('summary')) or name,r.get('image'))
- name=nav['collaboration'][zh]
- body=head(name,tr('What changes in the material, under which conditions, and how is it measured? These three questions are a starting point for a joint study.','材料发生了什么变化？变化出现在什么条件下？如何测量？我们可以从这三个问题开始讨论合作。'))
- body+=section(tr('Published work','已有研究'),'<p>'+tr('These studies examine how phase transformations and periodic interface structures affect radiation resistance.','这两项研究探讨相变和周期性界面结构如何影响材料的抗辐照性能。')+'</p>'+listing([r for r in data if r['id'] in ('paper-1','paper-2')]))
- body+=section(tr('Current research','正在研究'),'<p>'+tr('Linking defect evolution to multiscale predictions of mechanical behavior and evaluating machine learning potentials for changing atomic environments.','研究如何从缺陷演化跨尺度预测力学行为，以及如何评估机器学习势在不同原子环境中的可靠性。')+'</p>')
- body+=section(tr('Open questions for collaboration','合作设想'),'<p>'+tr('Can diffusion explain high-temperature corrosion or degradation in extreme environments? Can AI-assisted screening narrow the experimental search? Potential projects include developing simulation methods and reproducible research software for these questions.','扩散能否解释高温腐蚀或极端环境下的退化？能否用人工智能辅助材料筛选，缩小实验范围？欢迎围绕这些问题共同开发计算方法和可复现的科研软件。')+'</p><a href="mailto:yibindong@sdu.edu.cn">yibindong@sdu.edu.cn ↗</a>')
- page('collaboration',name,body+'</div>')
 zh=False;lang='en'
 put('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+x+'</loc></url>' for x in urls)+'</urlset>')
 put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml')

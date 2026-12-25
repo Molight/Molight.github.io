@@ -12,8 +12,15 @@ with sync_playwright() as pw:
  p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
  for w in [1440,390]:
   p.set_viewport_size(dict(width=w,height=920))
-  for path in ['/','/zh/','/academic/','/academic/publications/','/academic/talks/','/research/','/publications/','/reports/','/software/','/insights/','/collaboration/','/zh/publications/']:
+  for path in ['/','/zh/','/academic/','/academic/publications/','/academic/talks/','/research/','/publications/','/software/','/insights/','/zh/insights/','/zh/research/','/zh/publications/']:
    p.goto(u+path)
+   if not path.startswith('/academic/'):
+    prefix='/zh/' if path.startswith('/zh/') else '/'
+    log_title='科研日志' if prefix=='/zh/' else 'Research Log'
+    assert p.locator('nav a').evaluate_all('els=>els.map(a=>a.pathname)')==[prefix+s for s in ('','research/','publications/','software/','insights/')]+['/academic/']
+    assert p.locator(f'nav a[href="{prefix}insights/"]').text_content()==log_title
+    if path==prefix+'insights/':
+     assert p.locator('main h1').inner_text()==log_title and p.title()==log_title+' · Molight'
    if path in ('/', '/zh/'):
     assert p.locator('.cover .bio').count()==0
     assert p.locator('main .topic').count()==5
@@ -85,6 +92,8 @@ with sync_playwright() as pw:
    p.wait_for_url(u+path+'research/'+code+'/')
    assert p.locator('main h1').inner_text()==label
    assert p.locator('main .intro').inner_text()==row[3+zh]
+   assert p.locator(f'main a[href="{path}publications/"]').count()==1
+   assert p.locator('main section').count()==int(p.locator('main article').count()>0)
    assert p.locator('.lang').get_attribute('href')==('/' if zh else '/zh/')+'research/'+code+'/'
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(path,code)
    p.go_back()

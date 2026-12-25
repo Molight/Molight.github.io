@@ -50,6 +50,20 @@ with sync_playwright() as pw:
     p.locator('a[href="/"]').first.click()
     assert p.url==u+'/'
  for path in ['/','/zh/']:
+  p.goto(u+path)
+  for width in [320,390,560,561,653,850,851,1080,1081,1152,1280,1440,1920]:
+   p.set_viewport_size(dict(width=width,height=900))
+   sizes=p.locator('.areas .topic').evaluate_all('''cards=>cards.map(c=>{
+    const h=c.querySelector('h3'), box=h.getBoundingClientRect()
+    return [c.getBoundingClientRect().width,box.width,box.height/parseFloat(getComputedStyle(h).lineHeight),
+            c.querySelector('p').getBoundingClientRect().top,h.scrollWidth-h.clientWidth]
+   })''')
+   assert len(sizes)==5 and all(abs(m[2]-2)<.02 and m[4]<=1 for m in sizes),(path,width,sizes)
+   for k in ([0,1,3] if width>1080 else [0,1]):
+    assert max(m[k] for m in sizes)-min(m[k] for m in sizes)<1,(path,width,sizes)
+   if width in (1081,1440,1920):
+    print(path,width,'card width, text width, lines, description y, overflow',sizes[0],flush=True)
+   if width==653:p.screenshot(path='../outputs/'+('home' if path=='/' else 'zh')+'653.png',full_page=True)
   p.set_viewport_size(dict(width=653,height=729))
   p.goto(u+path)
   assert p.locator('.areas h3').first.bounding_box()['y'] < 650

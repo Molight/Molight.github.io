@@ -87,11 +87,23 @@ def listing(rows):return ''.join(map(card,rows))
 def topic(t,n):
  return f'<a class="topic" href="{url("research/"+t[0])}"><b>0{n}</b><div><h3>{e(t[1+zh])}</h3><p>{e(t[3+zh])}</p></div><span>↗</span></a>'
 def areas():return ''.join(topic(t,n) for n,t in enumerate(topics,1))
+# Only the homepage uses a fixed phrase break. Keep the original titles in topics.json.
+home_breaks={
+ 'atoms':('Atomistic','原子尺度'),
+ 'scales':('Multiscale','多尺度'),
+ 'potentials':('Machine Learning','机器学习'),
+ 'methods':('Computational','计算方法'),
+ 'experiments':('Experiment-driven','实验驱动的'),
+}
 def home_topic(t):
  code=t[0]
+ first=home_breaks[code][zh]
+ label=t[1+zh]
+ second=label.removeprefix(first).strip()
+ check(label.startswith(first) and second, 'Review homepage line break for '+code)
  return f"""<a class="topic" href="{url('research/'+code)}">
    <svg class="glyph" aria-hidden="true" viewBox="0 0 64 56"><use href="/symbols.svg#{code}"/></svg>
-   <h3>{e(t[1+zh])}</h3>
+   <h3 aria-label="{e(label)}">{e(first)}<br>{e(second)}</h3>
    <p>{e(summaries[code][zh])}</p>
    <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg>
  </a>"""

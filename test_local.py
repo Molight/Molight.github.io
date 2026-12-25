@@ -45,8 +45,12 @@ with sync_playwright() as pw:
   p.set_viewport_size(dict(width=653,height=729))
   p.goto(u+path)
   assert p.locator('.areas h3').first.bounding_box()['y'] < 650
-  p.locator('.cover-links a').first.click()
-  assert p.url==u+path+'#directions'
+  assert p.locator('.cover a,.cover button').count()==0
+  for target in (path+'research/', '/academic/'):
+   p.locator('button[aria-controls="nav"]').click()
+   p.locator(f'nav a[href="{target}"]').click()
+   p.wait_for_url(u+target)
+   p.goto(u+path)
   for j,code in enumerate(['atoms','scales','potentials','methods','experiments']):
    p.locator('.areas .topic').nth(j).click()
    p.wait_for_url(u+path+'research/'+code+'/')

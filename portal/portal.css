@@ -93,13 +93,7 @@ article img{float:none;margin:0;width:100%}
 .motto{font:400 clamp(26px,2.6vw,41px)/1.16 Georgia,"Times New Roman",serif;letter-spacing:-.022em}
 :lang(zh) .motto{font-family:"Songti SC",SimSun,serif;letter-spacing:.01em;line-height:1.5}
 .bio{font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:#c2d6ea;margin-top:18px;width:45%;text-wrap:balance}
-.cover-links,.cover-links a{display:flex;align-items:center}
-.cover-links{gap:30px;margin-top:28px}
-.cover-links a{color:white;gap:15px;min-height:46px;font-size:16px;font-weight:550}
-.cover-links a:first-child{border-radius:4px;background:#c4e6ff;color:#081b30;padding:0 18px}
-.cover-links a:first-child:hover{background:#fff}
-.cover-links a+a:hover{color:#ffd098}
-.cover-links svg,.arrow{width:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.arrow{width:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .directions{padding-block:clamp(32px,2.75vw,52px) clamp(48px,4.2vw,72px)}
 .directions-title{display:flex;align-items:center;gap:30px;margin-bottom:28px}
 .directions-title:after{content:"";height:1px;background:#d3dee8;flex:1;order:1}
@@ -119,7 +113,6 @@ article img{float:none;margin:0;width:100%}
 .areas .topic:hover .arrow{color:#ae5a0b;transform:translate(2px,-2px)}
 @media(prefers-reduced-motion:no-preference){
  .areas .arrow{transition:transform .18s}
- .cover-links a{transition:background-color .18s}
 }
 @media(min-width:1081px){
  .areas{grid-template-rows:auto auto 1fr;row-gap:12px}
@@ -152,9 +145,6 @@ article img{float:none;margin:0;width:100%}
  .eyebrow{font-size:11.5px;gap:10px}
  .motto{font-size:clamp(22px,3.4vw,28px)}
  .bio{width:48%;font-size:15.5px;margin-top:14px}
- .cover-links{gap:18px;margin-top:22px}
- .cover-links a{font-size:15px;min-height:42px;gap:9px}
- .cover-links a:first-child{padding-inline:14px}
  .cover figcaption{font-size:11px;bottom:13px}
  .directions{padding-block:28px 38px}
  .directions-title{gap:8px}
@@ -172,9 +162,6 @@ article img{float:none;margin:0;width:100%}
  .cover h1{font-size:clamp(49px,13.6vw,66px);margin:10px 0 13px}
  .motto{font-size:clamp(22px,5.9vw,27px)}
  .bio{width:96%;max-width:325px;font-size:15px;line-height:1.38}
- .cover-links{gap:clamp(13px,4.5vw,24px);margin-top:18px}
- .cover-links a{font-size:clamp(13px,3.8vw,16px);min-height:44px;gap:5px;text-shadow:0 1px 4px #071528}
- .cover-links a:first-child{padding-inline:12px;text-shadow:none}
  .directions-title{display:block;margin-bottom:16px}
  .directions-title p{margin-top:4px;font-size:16px}
  .areas .topic,.areas .topic+.topic{column-gap:12px;grid-template-columns:33px 1fr 16px;align-items:start}

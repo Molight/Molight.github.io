@@ -126,10 +126,6 @@ for zh in [False,True]:
      <h1>MOLIGHT</h1>
      <p class="motto">{tr('Illuminating the Unknown<br>through Modeling.','以模拟之光，照亮未知。')}</p>
      <p class="bio">{tr('Computational materials research by Yibin Dong.','董怡斌的计算材料学研究门户')}</p>
-     <div class="cover-links">
-       <a href="#directions">{tr('Explore research','探索研究')} <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
-       {A('academic',nav['academic'][zh])}
-     </div>
    </div>
  </div>
  <section class="wrap directions" id="directions" aria-labelledby="areas-title">

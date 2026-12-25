@@ -2,7 +2,7 @@
 
 ## 首页构图
 
-中英文共用首页模板。封面只显示当前语言的理念。五个入口的标题和详情来自 content/topics.json，首页短句独立维护在 content/summaries.json，键为相同方向标识，数组顺序为英文、中文。portal/symbols.svg 存放对应图标。方向详情与学术名片独立维护。首页探索按钮使用 #directions，老书签 #research 仍指向名片。
+中英文共用首页模板。封面只显示当前语言的理念。五个入口的标题和详情来自 content/topics.json，首页短句独立维护在 content/summaries.json，键为相同方向标识，数组顺序为英文、中文。portal/symbols.svg 存放对应图标。方向详情与学术名片独立维护。首页封面不重复放置研究和学术名片按钮，保留顶部导航和方向区锚点 #directions，老书签 #research 仍指向名片。
 
 封面使用 portal/surface.webp，是弯曲晶格的概念示意，蓝色和橙色不表示实际元素。日常构建直接使用现成图片，无需安装图形库。仅需重新绘制时，才在仓库根目录使用含 NumPy 和 Pillow 的环境运行 portal/surface.py。生成后检查两种语言的文字对比度与窄屏裁剪。
 

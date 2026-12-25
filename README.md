@@ -1,63 +1,22 @@
-# Yibin Dong — Academic Homepage
+# Molight · Modeling Light · 模拟之光
 
-Public website: https://molight.github.io/
+这是董怡斌的双语个人科研门户。根目录为英文，中文从 /zh/ 进入，原学术名片保留在 /academic/。未经本人逐次明确批准，不提交远端、不发布网站或向社交平台投稿。
 
-The current blue-and-white homepage is maintained in `homepage/`:
+## 本地构建和预览
 
-- `index.html`: profile, research, publications, talks and contact
-- `style.css`: responsive styling
-- `app.js`: publication search/year filters and contact interactions
-- `profile.jpg`: the portrait selected by the site owner
-- `favicon.svg`: site icon
+在仓库根目录使用 Python 3.11 或以上版本，无第三方构建依赖。生成目录 _site 会在下一次构建时重建，勿存放手写内容。首次使用须为空或不存在。
 
-## Publication
+~~~powershell
+python -B -X utf8 build.py
+python -B -m http.server 8787 --bind 127.0.0.1 --directory _site
+~~~
 
-The existing `.github/workflows/jekyll.yml` runs on pushes to `master`.
-It builds the existing Jekyll content, preserves its original home page at
-`/previous-homepage/`, and overlays the reviewed static homepage at `/`.
-Existing publication, talk, news and downloadable-file routes are preserved.
-After pushing a change, check the Actions build/deployment and the live website.
+访问 http://127.0.0.1:8787/ 。另开终端运行 python -B -X utf8 test_local.py 做浏览器回归，测试环境需 Playwright、Edge 和仓库旁的 outputs 目录。运行前确认本地端口属于本项目。
 
-The old Jekyll collections and templates remain in this repository for the
-existing archive routes. Editing `_pages/about.md` updates the previous home
-page, rather than the current main page. Current home-page edits go in `homepage/`.
+## 源文件
 
-## Old-version backup and recovery
-
-Before migration, the complete old `master` commit was:
-`adef480ca924e675b3d50e071818079dbcedcd4d`.
-
-It is preserved on branch `backup/pre-bluewhite-20261029-adef480`.
-A complete Git bundle and a source ZIP were also saved by the owner locally.
-
-To restore the old design while preserving history, revert the migration commit
-named "Publish reviewed blue-and-white academic homepage; preserve old site" on
-`master`, then verify its Pages deployment. Avoid force-pushing old history.
-
-All displayed scholarly claims and publication details must be checked against
-the owner's verified records. Do not publish unfinished Wiki project results
-as established findings.
-
-
-## Selected home-page items and full lists
-
-The home page shows two selected papers and three recent presentations.
-Its "View all publications" and "View all talks" links open the full lists at
-`/publications/` and `/talks/`, using the same academic design and header.
-
-- `homepage/publications/index.html`: complete initial publication list.
-- `homepage/app.js`: publication dataset and progressive search/year filters;
-  keep the initial publication HTML and counts in sync when editing the dataset.
-- `homepage/talks/index.html`: complete presentations, ordered by the verified
-  event dates. Dates in legacy file names can differ from event dates.
-  When the owner supplies only a month, retain month precision (for example,
-  `datetime="2026-10"` displayed as Oct 2026); do not invent a day or a legacy
-  dated collection entry. The latest three presentations appear on the home
-  page; keep their titles, venues and awards in sync with the full list.
-
-The deployment keeps the original generated listings under
-`/previous-homepage/publications/` and `/previous-homepage/talks/` before
-installing the new listings. Individual legacy detail routes remain available.
-The publication script initializes its controls only on pages that contain the
-full list; contact controls are optional on the list pages. Asset URLs are
-versioned so returning visitors receive matching scripts and styles.
+- build.py 生成双语首页、方向页、分类列表、详情、RSS、站点地图和历史跳转，校验本地资源与锚点。只将 _site 交给 Pages。禁止直接托管仓库根目录。
+- portal/ 包含标志、原创晶格示意、样式、筛选与移动导航。科学示意图不表示具体物质、数据或实验。
+- content/ 管理公开内容和跳转。编辑流程见 [维护手册](MAINTENANCE.md)。
+- homepage/academic/ 保留原个人站三页、照片和脚本。历史 Jekyll 目录、附件和模板保留为档案，不参与构建。旧 /previous-homepage/ 保持下线。
+- .github/workflows/jekyll.yml 沿用原文件名与 Pages 上传及部署方式，不运行 Jekyll。推送 master 会触发部署，请先获得授权。

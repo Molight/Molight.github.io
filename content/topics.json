@@ -1,0 +1,37 @@
+[
+  [
+    "atoms",
+    "Atomistic Mechanisms",
+    "原子尺度物理机制",
+    "How do defects initiate failure? Follow radiation damage, diffusion and phase changes through the motion of point defects, grain boundaries and dislocations.",
+    "缺陷如何引发失效？从点缺陷、晶界和位错的运动入手，研究辐照损伤、扩散与相变。"
+  ],
+  [
+    "scales",
+    "Multiscale Materials Modeling",
+    "多尺度材料模拟",
+    "How does a population of defects change the strength of a component? Connect rate theory and cluster dynamics to discrete dislocation dynamics, crystal plasticity, phase fields and finite elements.",
+    "缺陷群如何改变构件强度？从速率理论与团簇动力学出发，衔接离散位错动力学、晶体塑性、相场与有限元模型。"
+  ],
+  [
+    "potentials",
+    "Machine Learning Potentials",
+    "机器学习势函数",
+    "Which atomic environments can a potential describe reliably? Combine active learning and high-throughput training data with independent tests of accuracy and transferability.",
+    "势函数在哪些原子环境中可靠？结合主动学习和高通量训练数据，独立检验精度与可迁移性。"
+  ],
+  [
+    "methods",
+    "Computational Methods & AI",
+    "计算方法与科学智能",
+    "Where can computation be accelerated without losing physical meaning? Explore accelerated molecular dynamics, high-throughput workflows, research agents, reduced-order models and physics-informed learning.",
+    "如何在保留物理含义的同时提升效率？探索加速分子动力学、高通量计算、科研智能体、降阶模型与物理约束机器学习。"
+  ],
+  [
+    "experiments",
+    "Experiment-driven Modeling",
+    "实验驱动的计算研究",
+    "Which mechanism explains an experimental observation? Compare predictions with measurements of nuclear material evolution, corrosion and failure under extreme conditions to guide materials development.",
+    "哪些机制能解释实验现象？将模型预测与极端环境下核材料演化、腐蚀及失效的观测结果对照，为工程材料研发提供依据。"
+  ]
+]

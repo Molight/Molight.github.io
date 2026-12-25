@@ -1,0 +1,178 @@
+[
+  {
+    "id": "paper-1",
+    "section": "publications",
+    "category": "Journal Articles",
+    "status": "Published",
+    "date": "2025",
+    "title": "Improved radiation resistance in metals via adaptive martensitic transformation",
+    "authors": "Zhang, S.; Dong, Y. B. (co-first author); Sun, Y. T.; Liu, Y.; Sun, L. T.; Zhao, H. W.; Gao, N.; Wang, Z. B.",
+    "journal": "Nature Communications",
+    "topics": [
+      "atoms"
+    ],
+    "keywords": [
+      "radiation",
+      "martensite"
+    ],
+    "links": {
+      "DOI": "https://doi.org/10.1038/s41467-025-66125-9"
+    },
+    "approved": true,
+    "source": "Academic Profile / Publications · 6db2fff"
+  },
+  {
+    "id": "paper-2",
+    "section": "publications",
+    "category": "Journal Articles",
+    "status": "Published",
+    "date": "2025",
+    "title": "Enhanced resistance to radiation and magnetic anisotropy change by periodic patterning",
+    "authors": "Dong, Yibin; Wang, Fei; Setyawan, Wahyu; Gao, Fei; Wang, Xuelin; Gao, Ning",
+    "journal": "Acta Materialia",
+    "topics": [
+      "atoms"
+    ],
+    "keywords": [
+      "interfaces",
+      "magnetic anisotropy"
+    ],
+    "links": {
+      "DOI": "https://doi.org/10.1016/j.actamat.2025.120880"
+    },
+    "approved": true,
+    "source": "Academic Profile / Publications · 6db2fff"
+  },
+  {
+    "id": "paper-3",
+    "section": "publications",
+    "category": "Journal Articles",
+    "status": "Published",
+    "date": "2024",
+    "title": "Melting point decrease induced by synergistic effect of proton implantation and electronic excitation",
+    "authors": "Yang, Linlong; Yu, Miaosen; Setyawan, Wahyu; Dong, Yibin; Ma, Wenxue; Jia, Huan; He, Yuan; Cai, Hanjie; Zhang, Xunchao; Wang, Xuelin; Gao, Ning",
+    "journal": "Journal of Materials Science",
+    "topics": [
+      "atoms",
+      "experiments"
+    ],
+    "keywords": [
+      "melting",
+      "protons"
+    ],
+    "links": {
+      "DOI": "https://doi.org/10.1007/s10853-024-10147-z"
+    },
+    "approved": true,
+    "source": "Academic Profile / Publications · 6db2fff"
+  },
+  {
+    "id": "paper-4",
+    "section": "publications",
+    "category": "Journal Articles",
+    "status": "Published",
+    "date": "2024",
+    "title": "Effect of radiation defects on grain boundary evolution under shock loading",
+    "authors": "Chang, H.; Dong, Y. B. (co-first author); Setyawan, W.; Cui, Y. N.; Yu, M. S.; Ma, W. X.; Sun, L. T.; Wang, X. L.; Gao, N.",
+    "journal": "Journal of Materials Research and Technology",
+    "topics": [
+      "atoms"
+    ],
+    "keywords": [
+      "shock",
+      "grain boundaries"
+    ],
+    "links": {
+      "DOI": "https://doi.org/10.1016/j.jmrt.2024.06.117"
+    },
+    "approved": true,
+    "source": "Academic Profile / Publications · 6db2fff"
+  },
+  {
+    "id": "paper-5",
+    "section": "publications",
+    "category": "Journal Articles",
+    "status": "Published",
+    "date": "2024",
+    "title": "Formation of large loop-hydrogen complexes and related effects on mechanical properties",
+    "authors": "Ma, W. X.; Yu, M. S.; Setyawan, W.; Dong, Y. B.; Liu, Y.; Gao, N.; Wang, X. L.",
+    "journal": "Materials Today Communications",
+    "topics": [
+      "atoms"
+    ],
+    "keywords": [
+      "hydrogen"
+    ],
+    "links": {
+      "DOI": "https://doi.org/10.1016/j.mtcomm.2024.108362"
+    },
+    "approved": true,
+    "source": "Academic Profile / Publications · 6db2fff"
+  },
+  {
+    "id": "paper-6",
+    "section": "publications",
+    "category": "Journal Articles",
+    "status": "Published",
+    "date": "2023",
+    "title": "The Effect of Black-Dot Defects on FeCrAl Radiation Hardening",
+    "authors": "Sun, Jian; Yu, Miaosen; Wei, Zhixian; Dai, Hui; Ma, Wenxue; Dong, Yibin; Liu, Yong; Gao, Ning; Wang, Xuelin",
+    "journal": "Metals",
+    "topics": [
+      "atoms"
+    ],
+    "keywords": [
+      "FeCrAl",
+      "hardening"
+    ],
+    "links": {
+      "DOI": "https://doi.org/10.3390/met13030458"
+    },
+    "approved": true,
+    "source": "Academic Profile / Publications · 6db2fff"
+  },
+  {
+    "id": "paper-7",
+    "section": "publications",
+    "category": "Journal Articles",
+    "status": "Published",
+    "date": "2022",
+    "title": "Evolution of Symmetrical Grain Boundaries under External Strain in Iron Investigated by Molecular Dynamics",
+    "authors": "Ma, Wenxue; Dong, Yibin; Yu, Miaosen; Wang, Ziqiang; Liu, Yong; Gao, Ning; Dong, Limin; Wang, Xuelin",
+    "journal": "Metals",
+    "topics": [
+      "atoms"
+    ],
+    "keywords": [
+      "strain",
+      "iron"
+    ],
+    "links": {
+      "DOI": "https://doi.org/10.3390/met12091448"
+    },
+    "approved": true,
+    "source": "Academic Profile / Publications · 6db2fff"
+  },
+  {
+    "id": "paper-8",
+    "section": "publications",
+    "category": "Journal Articles",
+    "status": "Published",
+    "date": "2022",
+    "title": "Effect of Cr and Al on Elastic Constants of FeCrAl Alloys Investigated by Molecular Dynamics",
+    "authors": "Dai, Hui; Yu, Miaosen; Dong, Yibin; Setyawan, Wahyu; Gao, Ning; Wang, Xuelin",
+    "journal": "Metals",
+    "topics": [
+      "atoms"
+    ],
+    "keywords": [
+      "elasticity",
+      "molecular dynamics"
+    ],
+    "links": {
+      "DOI": "https://doi.org/10.3390/met12040558"
+    },
+    "approved": true,
+    "source": "Academic Profile / Publications · 6db2fff"
+  }
+]

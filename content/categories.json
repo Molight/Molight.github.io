@@ -1,0 +1,29 @@
+{
+  "publications": [
+    "Preprints",
+    "Journal Articles",
+    "Conference Papers",
+    "Working Papers"
+  ],
+  "software": [
+    "Software",
+    "Algorithms",
+    "LAMMPS tools",
+    "Rate theory",
+    "Potentials",
+    "Multiscale models",
+    "AI agents",
+    "Data & visualization"
+  ],
+  "reports": [
+    "Technical Reports",
+    "Annual Reports"
+  ],
+  "insights": [
+    "Atomic World",
+    "Beyond Scales",
+    "AI for Science",
+    "Future Materials",
+    "Research Reflections"
+  ]
+}

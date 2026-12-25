@@ -1,0 +1,37 @@
+{
+  "id": "",
+  "section": "software",
+  "category": "Software",
+  "status": "Concept",
+  "title": {
+    "en": "",
+    "zh": ""
+  },
+  "date": "",
+  "summary": {
+    "en": "",
+    "zh": ""
+  },
+  "body": {
+    "en": "",
+    "zh": ""
+  },
+  "topics": [],
+  "keywords": [],
+  "image": "",
+  "alt": "",
+  "animation": "",
+  "links": {
+    "GitHub": "",
+    "Documentation": ""
+  },
+  "version": "",
+  "history": [],
+  "related": [],
+  "approved": false,
+  "source": "",
+  "principle": "",
+  "applications": "",
+  "license": "",
+  "validation": ""
+}

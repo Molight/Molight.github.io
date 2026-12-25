@@ -1,0 +1,19 @@
+# 维护手册
+
+## 添加成果
+
+1. 在仓库外私有目录复制 templates/ 下对应 JSON。四类记录分别对应论文、软件、报告和洞察。社交文案只作人工编辑草稿，禁止自动发帖。不要把未获许可的内容、联系记录、凭据或涉密数据放入 Git，包括草稿分支。
+2. id 用永久英文小写短横线标识。date 用 YYYY-MM-DD 或仅已知的 YYYY。按日期倒序，同年缺少日月时维持输入顺序。category 从 content/categories.json 选，topics 从 content/topics.json 选一个或多个标识。source 写可公开核验的出处，作者和题目按发表原文填写。title、summary、body、alt 支持字符串或 en、zh 对象，缺失语言自动回退。正文纯文本，空行分段。keywords、history、references 用字符串数组，related 用已有记录 id 数组。
+3. 论文状态从 Preprint、Under Review、Accepted、Published 选。仅预印本用 Preprints 分类，审稿中不得标 Published，正式见刊后更新分类、状态、DOI 和 history，保留 arXiv 版本链接。Working Papers 必须有公开许可。软件状态从 Concept、In Development、Experimental、Validated、Released 选，验证须有证据和适用范围。开发状态和工程验收分开。外链仅 HTTPS，PDF、image、animation 可指向 /media/ 下的独立公开文件，动画用 MP4 或 WebM，图像可用 GIF。仅复制被引用的文件。PDF 在 links.PDF 填写；正文用于在线阅读。
+4. 本人确认作者授权、合作协议、数据与图像许可、专利和核材料公开边界后，才将 approved 设为 true 并加入 content/records.json。此标记仅供校验，不代表远程发布许可。首次导入的 true 仅表示沿用公开旧站。没有真实内容的首页模块自动隐藏。社交链接在 content/social.json 配置，空值隐藏。
+5. 重建、检查日志、本地预览、对照来源核验，再由本人批准发布。门户的论文、软件、报告和观点由 JSON 驱动。学术档案单独维护，新增个人论文要同步 homepage/academic/publications/index.html、计数和年份按钮，必要时更新学术首页精选。会议记录修改 academic/talks/index.html 并同步学术首页三条精选，门户首页读取列表首项。旧链接映射在 content/redirects.json，目标 id 必须保留。新旧站资源勿混用。
+
+## 自动化边界
+
+智能体只生成本地候选 JSON、证据清单、差异和双语社交草稿。成果审核后由本人另行批准 arXiv 提交，取得真实标识再写入网页。分别审阅 X 英文稿与小红书中文稿。校验程序不能核查科学真伪、署名许可或保密等级。每次远程写入、公开站点、平台投稿都必须单独明确批准，当前仓库不提供自动投稿接口。
+
+## 发布及撤回
+
+仅在获批之后核对 origin/master 是否仍为基线，若有新提交先合并复测。检查 git diff local-before-molight..HEAD，核对生成目录和公开文件清单。对当前单提交版本可在本地 master 快进合并 molight-local，再经批准推送 master。Actions 上传 _site；核验根页、中文、学术档案、订阅、7 个旧跳转及旧站 404。若仓库要求拉取请求则走审阅流程。
+
+未发布时可直接 git switch master 回看原网站源文件。完整独立恢复可用 git clone -b master ../outputs/pre-molight.bundle ../Molight-restored 。发布后在最新 master 上 git revert 对应门户提交，核对撤回差异后经批准推送，复查 Pages。不要强推、删除历史或启用旧 Jekyll。

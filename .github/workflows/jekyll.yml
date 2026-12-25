@@ -20,31 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Stage only the current site
-        run: |
-          mkdir -p _site/publications _site/talks
-          cp homepage/{index.html,style.css,app.js,profile.jpg,favicon.svg} _site/
-          cp homepage/publications/index.html _site/publications/
-          cp homepage/talks/index.html _site/talks/
-          grep -q 'id="profile-name"' _site/index.html
-          test -s _site/publications/index.html
-          test -s _site/talks/index.html
-          if grep -iE 'previous[- ]homepage' _site/{,publications/,talks/}index.html; then exit 1; fi
-      - name: Forward saved talk links to entries on the current site
-        run: |
-          while read -r slug id; do
-            grep -Fq "id=\"$id\"" _site/talks/index.html
-            mkdir -p "_site/talks/$slug"
-            printf '<!doctype html><html lang="en"><meta charset="utf-8"><title>Talks</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/talks/#%s"><a href="/talks/#%s">View talk</a></html>\n' "$id" "$id" > "_site/talks/$slug/index.html"
-          done <<'LINKS'
-          2025-08-01-study-on-the-influence-of-periodic-dislocation-networks-on-radiation-resistance- talk-2025-08-22
-          2025-06-01-effect-of-periodic-dislocation-networks-on-radiation-resistance-of-w-fe-interface talk-2025-06-08
-          2023-07-01-molecular-dynamics-simulations-of-w-fe-interface-materials talk-2023-07-07
-          2025-09-01-enhanced-resistance-to-radiation-and-magnetic-anisotropy-change talk-2025-09-27
-          2026-07-12-multiscale-computational-simulations-of-radiation-resistance-of-w-fe-interface-materials talk-2026-07-12
-          2025-10-01-computational-simulation-of-radiation-resistance-of-periodic-dislocation-networks-at-w-fe-interface talk-2025-10-27
-          2026-07-01-multiscale-computational-simulations-of-radiation-resistance-of-w-fe-interface-materials talk-2026-07-03
-          LINKS
+      - name: Build reviewed static portal
+        run: python3 -B -X utf8 build.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

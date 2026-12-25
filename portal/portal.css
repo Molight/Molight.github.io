@@ -1,0 +1,93 @@
+*{box-sizing:border-box}
+body{margin:0;color:#10233a;background:#f9fbfd;font:17px/1.6 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#145883;text-decoration:none}
+a:hover{color:#ad551c}
+a:focus-visible,button:focus-visible{outline:3px solid #da873d;outline-offset:4px}
+header,.hero,footer{background:#091a30;color:#f4faff}
+header{border-bottom:1px solid #ffffff24;position:relative;z-index:2}
+.wrap{width:min(90%,1240px);margin:auto}
+.bar,nav,.brand,.actions,.heading,footer .wrap,.tags{display:flex;align-items:center;gap:24px}
+.bar{justify-content:space-between;min-height:82px;width:min(94%,1480px)}
+header a,.hero a,footer a{color:inherit}
+header a:hover,.active,.hero a:hover,footer a:hover{color:#ffbf80}
+.brand{font-size:26px;font-weight:650;letter-spacing:-1px;gap:9px}
+.brand img{width:39px}
+nav{font-size:15px;gap:clamp(14px,1.8vw,34px)}
+.lang{font-size:15px;border-left:1px solid #ffffff55;padding-left:18px}
+button{display:none;background:none;color:white;border:none;font:inherit}
+.lead,.mission{display:grid;grid-template-columns:46% 54%;align-items:center}
+.lead{padding:36px 0 42px;min-height:510px}
+.lead>div{z-index:1}
+.lead label{color:#a1d5fa;letter-spacing:.32em;font-weight:600;font-size:14px}
+.lead label:before{content:"";display:inline-block;width:37px;height:2px;background:#ffbd79;vertical-align:middle;margin-right:15px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em;text-wrap:pretty}
+.hero h1{font:600 clamp(56px,7.3vw,104px)/1.07 Arial;letter-spacing:-.055em;margin:18px 0 24px}
+.hero h2{font:400 clamp(26px,2.55vw,39px)/1.22 Georgia,serif;letter-spacing:-.02em}
+.hero p{color:#bdd1e3;letter-spacing:.1em;margin-top:14px}
+.actions{margin-top:36px;font-size:16px;font-weight:550;flex-wrap:wrap}
+.actions a:first-child{background:#b5dfff;padding:13px 21px;border-radius:4px;color:#0a2237}
+.actions a:first-child:hover{background:white}
+figure img{width:100%;display:block}
+figcaption{text-align:right;font-size:13px;letter-spacing:.07em;color:#b1cae2}
+.mission{padding:42px 0;border-bottom:1px solid #ccd9e4}
+.mission p,.intro,article p,.topic p{color:#485e73}
+.mission h2{font:normal clamp(25px,2.25vw,34px) Georgia}
+.heading{justify-content:space-between;margin-bottom:24px;flex-wrap:wrap}
+.heading a{font-size:16px}
+section{margin:54px 0}
+h2{font-size:34px;font-weight:600}
+article,.topic{display:grid;grid-template-columns:105px 1fr 32px;gap:22px;border-top:1px solid #cdd9e4;padding:26px 0;color:inherit}
+article[hidden]{display:none}
+article span,.topic span{font-size:25px;color:#34749f}
+article a{color:inherit}
+h3{font-size:23px;line-height:1.35;font-weight:600;letter-spacing:-.018em}
+.topic p,article p{margin-top:8px;font-size:16px}
+.topic b,time,small{color:#326792;font-weight:500}
+small{display:block;margin-bottom:6px}
+footer .wrap{flex-wrap:wrap;padding:36px 0;font-size:15px}
+footer a:first-child{margin-right:auto}
+main{min-height:76vh}
+.inner{max-width:1040px;padding:65px 0}
+.inner h1{font-size:clamp(35px,4vw,60px);margin:12px 0 30px}
+.inner>p{margin:20px 0;max-width:810px}
+.intro{font-size:21px}
+.tags,.filters{display:flex;gap:14px;flex-wrap:wrap}
+.filters{margin-bottom:20px}
+input,select{padding:12px;font:inherit;color:inherit;background:white;border:1px solid #a9bdce;border-radius:4px;min-width:0;max-width:100%}
+input{flex:1 1 300px}
+output{display:block;margin-bottom:14px}
+article img{width:140px;float:right;margin:0 0 12px 14px}
+.media{max-width:100%}
+.prose{white-space:pre-line}
+html[lang=zh] h2,html[lang=zh] h3{letter-spacing:0}
+
+@media(max-width:1210px){button{display:block;cursor:pointer}
+.lang{margin-left:auto}
+nav{display:none}
+nav.open{position:absolute;display:grid;top:100%;left:0;width:100%;background:#102944;padding:24px 5%;gap:16px;max-height:75vh;overflow:auto}
+.bar{width:90%}
+}
+
+@media(max-width:850px){.lead,.mission{grid-template-columns:1fr;gap:18px}
+.lead{padding-top:48px}
+.lead h1{font-size:clamp(48px,15.8vw,90px)}
+.lead figure{max-width:500px;margin:auto}
+.actions{gap:17px;font-size:15px;margin-top:24px}
+.actions a:first-child{padding:12px}
+.bar{min-height:68px;gap:14px}
+.brand{font-size:23px}
+.brand img{width:32px}
+.mission{padding:28px 0}
+.topic,article{grid-template-columns:1fr 19px;gap:10px}
+.topic div,article div{grid-row:2;grid-column:1/3}
+.topic span,article span{grid-row:1;grid-column:2;line-height:1}
+.inner{padding:32px 0}
+.heading{gap:10px}
+section{margin:36px 0}
+h2{font-size:28px}
+h3,.intro{font-size:19px}
+footer .wrap{display:grid;gap:14px}
+select{flex:auto}
+article img{float:none;margin:0;width:100%}
+}

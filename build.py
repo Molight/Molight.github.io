@@ -125,7 +125,6 @@ for zh in [False,True]:
      <div class="eyebrow">{tr('Modeling Light','Modeling Light · 模拟之光')}</div>
      <h1>MOLIGHT</h1>
      <p class="motto">{tr('Illuminating the Unknown<br>through Modeling.','以模拟之光，照亮未知。')}</p>
-     <p class="bio">{tr('Computational materials research by Yibin Dong.','董怡斌的计算材料学研究门户')}</p>
    </div>
  </div>
  <section class="wrap directions" id="directions" aria-labelledby="areas-title">

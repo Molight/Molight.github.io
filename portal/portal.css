@@ -92,7 +92,6 @@ article img{float:none;margin:0;width:100%}
 .cover h1{font:600 clamp(64px,7.2vw,106px)/1 Arial,sans-serif;letter-spacing:-.055em;margin:13px 0 20px -.045em}
 .motto{font:400 clamp(26px,2.6vw,41px)/1.16 Georgia,"Times New Roman",serif;letter-spacing:-.022em}
 :lang(zh) .motto{font-family:"Songti SC",SimSun,serif;letter-spacing:.01em;line-height:1.5}
-.bio{font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:#c2d6ea;margin-top:18px;width:45%;text-wrap:balance}
 .arrow{width:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .directions{padding-block:clamp(32px,2.75vw,52px) clamp(48px,4.2vw,72px)}
 .directions-title{display:flex;align-items:center;gap:30px;margin-bottom:28px}
@@ -144,7 +143,6 @@ article img{float:none;margin:0;width:100%}
  .cover h1{font-size:clamp(48px,8.8vw,72px);margin:11px 0 15px}
  .eyebrow{font-size:11.5px;gap:10px}
  .motto{font-size:clamp(22px,3.4vw,28px)}
- .bio{width:48%;font-size:15.5px;margin-top:14px}
  .cover figcaption{font-size:11px;bottom:13px}
  .directions{padding-block:28px 38px}
  .directions-title{gap:8px}
@@ -161,7 +159,6 @@ article img{float:none;margin:0;width:100%}
  .cover figcaption{font-size:10px;bottom:8px}
  .cover h1{font-size:clamp(49px,13.6vw,66px);margin:10px 0 13px}
  .motto{font-size:clamp(22px,5.9vw,27px)}
- .bio{width:96%;max-width:325px;font-size:15px;line-height:1.38}
  .directions-title{display:block;margin-bottom:16px}
  .directions-title p{margin-top:4px;font-size:16px}
  .areas .topic,.areas .topic+.topic{column-gap:12px;grid-template-columns:33px 1fr 16px;align-items:start}

@@ -2,7 +2,7 @@ from pathlib import Path as P
 import json,html,re,shutil,datetime,sys
 from urllib.parse import urlparse,unquote
 from xml.etree import ElementTree as ET
-from portal.lattice import draw
+from portal.lattice import draw, wave
 base='https://molight.github.io'
 out=P('_site')
 def read(name):return json.loads(P('content/'+name+'.json').read_text(encoding='utf8'))
@@ -57,7 +57,7 @@ if out.exists():
 put('.generated','Molight')
 shutil.copytree('homepage/academic',out/'academic')
 for file in ['profile.jpg','favicon.svg','style.css','app.js']:shutil.copy(out/'academic'/file,out/file)
-for file in ['mark.svg','portal.css','portal.js','surface.webp','symbols.svg']:shutil.copy('portal/'+file,out/file)
+for file in ['mark.svg','portal.css','portal.js','entrance.js','surface.webp','symbols.svg']:shutil.copy('portal/'+file,out/file)
 for r in data:
  for u in [*r['links'].values(),r.get('image'),r.get('animation')]:
   if u and u.startswith('/media/'):
@@ -66,6 +66,7 @@ for r in data:
    (out/src).parent.mkdir(parents=True,exist_ok=True)
    shutil.copy(src,out/src)
 put('lattice.svg',draw())
+put('wave.svg',wave())
 put('talks/',(out/'academic/talks/index.html').read_text(encoding='utf8').replace('../index.html','/academic/index.html').replace('../style.css','/academic/style.css').replace('../app.js','/academic/app.js'))
 for slug,anchor in read('redirects').items():
  check(re.fullmatch('[a-z0-9-]+',slug) and f'id="{anchor}"' in (out/'talks/index.html').read_text(encoding='utf8'),slug)
@@ -115,6 +116,16 @@ def home_topic(t):
    <p>{e(summaries[code][zh])}</p>
    <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg>
  </a>"""
+def entrance():
+ action=tr('Enter Molight','进入模拟之光')
+ return f"""<dialog class="entrance" aria-label="Molight" aria-describedby="slogan">
+   <div class="entrance-copy">
+     <button class="enter" type="button" aria-label="{action}" title="{action}" autofocus>
+       <img src="/mark.svg?v=atoms" alt="" width="150" height="150" draggable="false">
+     </button>
+     <p id="slogan" lang="en">Illuminating the Unknown <span>through <em>Modeling.</em></span></p>
+   </div>
+ </dialog><script src="/entrance.js?v=1"></script>"""
 def page(key,name,body,desc='',image=''):
  path=url(key)
  urls.append(path)
@@ -129,8 +140,8 @@ def page(key,name,body,desc='',image=''):
  <title>{name} · Molight</title><meta name="description" content="{desc}"><link rel="canonical" href="{base+path}">
  <link rel="alternate" hreflang="en" href="{base+url(key,False)}"><link rel="alternate" hreflang="zh" href="{base+url(key,True)}">
  <meta property="og:title" content="{name} · Molight"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{base+path}"><meta property="og:image" content="{e(share)}">
- <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=nav5"><script defer src="/portal.js"></script></head>
- <body class="{'front' if not key else 'detail'}"><header><div class="wrap bar"><a href="{url('')}" class="brand"><img src="/mark.svg?v=atoms" alt="">Molight</a><nav id="nav">{links}</nav><a class="lang" href="{url(key,not zh)}">{tr('中文','EN')}</a><button aria-controls="nav" aria-expanded="false">{tr('Menu','菜单')} ☰</button></div></header>
+ <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=entrance1"><script defer src="/portal.js?v=entrance1"></script></head>
+ <body class="{'front' if not key else 'detail'}">{entrance() if not key else ''}<header><div class="wrap bar"><a href="{url('')}" class="brand"><img src="/mark.svg?v=atoms" alt="">Molight</a><nav id="nav">{links}</nav><a class="lang" href="{url(key,not zh)}">{tr('中文','EN')}</a><button aria-controls="nav" aria-expanded="false">{tr('Menu','菜单')} ☰</button></div></header>
  <main>{body}</main><footer><div class="wrap"><a href="{url('')}">Molight · Modeling Light</a>{socials}<a href="mailto:yibindong@sdu.edu.cn">yibindong@sdu.edu.cn</a></div></footer></body></html>""")
 def head(name,desc='',parent=''):
  return f'<div class="wrap inner">'+(A(parent,nav[parent][zh]) if parent else '')+f'<h1>{e(name)}</h1><p class="intro">{e(desc)}</p>'
@@ -207,7 +218,7 @@ put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml')
 def feed_description(r):
  return e(' · '.join(filter(None,[r['date'],r.get('category'),r.get('status')])))
 put('feed.xml','<rss version="2.0"><channel><title>Molight</title><link>'+base+'/</link><description>Modeling Light</description>'+''.join(f'<item><title>{title(r)}</title><link>{base+url(item(r))}</link><guid>{base+url(item(r))}</guid><description>{feed_description(r)}</description></item>' for r in data)+'</channel></rss>')
-for xml in ['feed.xml','sitemap.xml','lattice.svg']:ET.parse(out/xml)
+for xml in ['feed.xml','sitemap.xml','lattice.svg','wave.svg']:ET.parse(out/xml)
 for p in out.rglob('*.html'):
  s=p.read_text(encoding='utf8')
  for ref in re.findall(r'(?:href|src)="([^"]+)"',s):

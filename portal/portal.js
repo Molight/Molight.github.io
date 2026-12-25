@@ -1,4 +1,4 @@
-const menu=document.querySelector('button'),nav=document.querySelector('nav')
+const menu=document.querySelector('button[aria-controls="nav"]'),nav=document.querySelector('nav')
 function toggle(open){menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')toggle(false)})

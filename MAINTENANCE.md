@@ -2,6 +2,8 @@
 
 ## 首页构图
 
+在新标签页直接打开英文或中文首页时，先展示原子形标志和同一句英文标语。点击标志或按回车键、空格键进入，当前标签页在刷新和切换语言后保留进入状态。站内返回、带锚点的书签和内页直达链接跳过开场。标志沿用 portal/mark.svg，开场交互由 portal/entrance.js 控制，底部网格由 portal/lattice.py 生成。关闭脚本仍可直接浏览首页。
+
 中英文共用首页模板。封面只显示当前语言的理念。首页五个入口等宽，标题按词组分两行，断行位置由 build.py 的 home_breaks 指定。标题和详情来自 content/topics.json，首页短句独立维护在 content/summaries.json，键为相同方向标识，数组顺序为英文、中文。portal/symbols.svg 存放对应图标。方向详情与学术名片独立维护。首页封面不重复放置研究和学术名片按钮，保留顶部导航和方向区锚点 #directions，老书签 #research 仍指向名片。
 
 五个入口按 content/topics.json 的顺序显示。原子尺度物理机制（atoms）、计算方法与多尺度模拟（methods）、机器学习势函数（potentials）、实验驱动的材料建模（experiments）、人工智能辅助科研（ai）。多尺度模拟归入计算方法，原有中英文 research/scales/ 链接会跳转到相应语言的 research/methods/。添加成果时，势函数的训练和验证归入第三项，人工智能辅助材料筛选和实验规划归入第五项。

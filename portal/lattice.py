@@ -1,4 +1,31 @@
 from math import sin,cos
+def wave():
+ # Decorative section through a smooth mesh, separate from the research figures.
+ svg=['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360" preserveAspectRatio="none">
+ <defs><linearGradient id="light">
+ <stop stop-color="#417fbd"/><stop offset=".18" stop-color="#8aceff"/>
+ <stop offset=".5" stop-color="#376dad"/><stop offset=".83" stop-color="#8aceff"/>
+ <stop offset="1" stop-color="#4384c9"/></linearGradient></defs>''']
+ def point(i,j):
+  t=j/25
+  x=50*i+96*t*sin(i*.2+.6)
+  y=128+210*t+73*sin(.006*x-2.8*t+2.6)+33*sin(.009*x+1.4*t+.4)
+  return f'{x:.1f},{y:.1f}'
+ svg.append('<g fill="none" stroke="url(#light)">')
+ for j in range(26):
+  pts=' '.join(point(i/4,j) for i in range(-12,141))
+  svg.append(f'<polyline opacity="{.44-.014*j:.3f}" points="{pts}"/>')
+ svg.append('</g><g fill="none" stroke="#70b7fb" stroke-opacity=".13">')
+ for i in range(-2,35):
+  pts=' '.join(point(i,j) for j in range(26))
+  svg.append(f'<polyline points="{pts}"/>')
+ svg.append('</g><g fill="#a2d9ff">')
+ for j in range(0,26,3):
+  for i in range(-2,35,2):
+   x,y=point(i,j).split(',')
+   svg.append(f'<circle cx="{x}" cy="{y}" r="1.7" opacity="{.85-.028*j:.3f}"/>')
+ return ''.join(svg)+'</g></svg>'
+
 def draw():
  s=['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 530"><defs>
  <radialGradient id="fog"><stop stop-color="#2564a4" stop-opacity=".52"/><stop offset="1" stop-color="#0a1a30" stop-opacity="0"/></radialGradient>

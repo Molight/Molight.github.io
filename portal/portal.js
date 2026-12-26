@@ -1,3 +1,4 @@
+try { sessionStorage.setItem('molight.locale', document.documentElement.lang) } catch {}
 const menu=document.querySelector('button[aria-controls="nav"]'),nav=document.querySelector('nav')
 function toggle(open){menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))

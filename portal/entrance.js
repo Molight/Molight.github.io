@@ -11,7 +11,7 @@
   try { sessionStorage.setItem(key, '1') } catch {}
   document.querySelector('.brand')?.focus({preventScroll: true})
  })
- screen.querySelector('.enter').addEventListener('click', () => {
+ screen.querySelector('.entrance-copy').addEventListener('click', () => {
   if (screen.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
    const fade = screen.animate([{opacity: 1}, {opacity: 0}], {duration: 320, easing: 'ease-in-out', fill: 'forwards'})
    fade.onfinish = fade.oncancel = () => screen.close()

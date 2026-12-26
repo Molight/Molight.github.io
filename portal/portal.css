@@ -96,8 +96,13 @@ html:has(.entrance[open]){overflow:hidden}
 }
 .entrance-copy{
  --diameter:min(clamp(158px,27vmin,275px),43vw);
- padding-bottom:7vh;display:grid;justify-items:center;gap:calc(var(--diameter)*.16);
+ padding:0;margin-bottom:2vh;display:grid;justify-items:center;gap:calc(var(--diameter)*.16);
+ border:none;background:none;color:inherit;cursor:pointer;touch-action:manipulation;
 }
+.enter-prompt{display:flex;gap:10px;align-items:center;font:500 14px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.26em;color:#bfddf6;text-transform:uppercase}
+.enter-prompt svg{width:18px;color:#ffb459}
+.entrance-copy:focus-visible{outline:none}
+.entrance-copy:focus-visible .enter-prompt{color:white;text-decoration:underline;text-underline-offset:6px}
 .enter{
  display:grid;place-items:center;position:relative;cursor:pointer;
  border:0;border-radius:50%;padding:0;background:none;touch-action:manipulation;
@@ -111,10 +116,9 @@ html:has(.entrance[open]){overflow:hidden}
 }
 .orbit{position:absolute;inset:0;width:100%;height:100%;stroke:#92dbff;fill:none;transform:rotate(53deg);overflow:visible}
 .electron{fill:#e1fcff;filter:drop-shadow(0 0 3px #8cfaff) drop-shadow(0 0 7px #009fde)}
-.enter:focus-visible{outline:2px solid transparent}
-.enter:focus-visible::before{outline:1px solid #a4daff70}
-.enter:hover::before{box-shadow:inset 0 0 35px #469fff29,0 0 56px #3c9aff4a}
-.enter:active img{transform:scale(.96)}
+.entrance-copy:focus-visible .enter::before{outline:1px solid #a4daff70}
+.entrance-copy:hover .enter::before{box-shadow:inset 0 0 35px #469fff29,0 0 56px #3c9aff4a}
+.entrance-copy:active img{transform:scale(.96)}
 #wordmark{width:min(calc(var(--diameter)*1.87),80vw);position:relative}
 #wordmark span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 #wordmark svg{display:block;width:100%;filter:drop-shadow(0 2px 12px #52baff30)}
@@ -125,8 +129,10 @@ html:has(.entrance[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
  .enter img,.enter::before{transition:transform .35s,box-shadow .35s}
  .orbit{transition:transform .75s cubic-bezier(.2,.65,.3,1)}
- .enter:hover .orbit{transform:rotate(87deg)}
- .enter:hover:not(:active) img{transform:scale(1.06)}
+ .entrance-copy:hover .orbit{transform:rotate(87deg)}
+ .entrance-copy:hover:not(:active) img{transform:scale(1.06)}
+ .enter-prompt svg{transition:transform .3s}
+ .entrance-copy:hover .enter-prompt svg{transform:translateY(3px)}
  .enter::before{animation:light-up 1.6s ease-in-out 1}
  @keyframes light-up{50%{box-shadow:inset 0 0 28px #469fff29,0 0 65px #479eff54}}
 }
@@ -134,7 +140,7 @@ html:has(.entrance[open]){overflow:hidden}
  .entrance::before{height:min(27vh,50vw);background-size:190% 100%}
 }
 @media(max-height:440px){
- .entrance-copy{--diameter:min(41vh,43vw);padding:0}
+ .entrance-copy{--diameter:min(38vh,43vw);padding:0;margin:0}
  .entrance::before{opacity:.3}
 }
 
@@ -224,4 +230,45 @@ html:has(.entrance[open]){overflow:hidden}
  .areas .topic h3{font-size:18px;line-height:1.3;text-wrap:pretty}
  .areas .topic p{font-size:15px;grid-column:2/4}
  .areas .arrow{width:16px;margin-top:4px}
+}
+
+/* Research briefs */
+.feature{max-width:1120px;padding-block:39px 60px}
+.back,.feature-links a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600}
+.feature h1{font-size:clamp(40px,4.2vw,62px);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+.research-main,.discussion{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,76px)}
+.research-main{align-items:center;margin:26px 0 38px}
+.question .glyph{width:58px;height:52px;stroke:#175687;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.question h1{margin:17px 0 20px}
+.question .intro{font-size:clamp(20px,1.65vw,24px);line-height:1.48;max-width:43ch}
+.feature-art img{display:block;width:100%;height:auto;margin:0;float:none;background:#0b2037;border-radius:6px}
+.feature-art figcaption{margin-top:10px;color:#556a7a;font-size:14px;line-height:1.5}
+.discussion{border-top:1px solid #cdd9e4;padding:32px 0 10px}
+.feature h2{font-size:clamp(24px,2vw,29px);letter-spacing:-.025em;font-weight:600}
+.discussion h2{margin-bottom:13px}
+.discussion p{color:#3d5369;font-size:18px;line-height:1.67}
+.feature-links{border-top:1px solid #cdd9e4;padding-top:19px;margin-top:36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 22px}
+.feature .heading{margin-bottom:18px}
+:lang(zh) .feature h1:not(:lang(en)){letter-spacing:.015em;line-height:1.22}
+:lang(zh) .discussion p{line-height:1.85}
+@media(max-width:900px){
+ .feature{padding-block:26px 44px}
+ .research-main{gap:30px}
+ .question .glyph{width:44px;height:39px}
+ .question h1{font-size:37px}
+ .discussion{gap:26px}
+ .discussion p{font-size:17px}
+}
+@media(max-width:740px){
+ .research-main,.discussion{grid-template-columns:1fr}
+ .feature{padding-block:17px 35px}
+ .research-main{margin-block:18px 26px;gap:24px}
+ .question{display:grid;grid-template-columns:44px 1fr;gap:13px 15px;align-items:center}
+ .question h1{font-size:clamp(28px,6.3vw,38px);margin:0}
+ .question .intro{font-size:19px;grid-column:1/-1}
+ .feature-art{width:100%;max-width:520px;margin:auto}
+ .discussion{padding-top:26px;gap:24px}
+ .discussion h2{margin-bottom:8px}
+ .feature-links{margin-top:22px;padding-top:11px}
+ .feature section{margin-block:26px}
 }

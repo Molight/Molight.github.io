@@ -1,5 +1,22 @@
 'use strict';
 const root = document.documentElement;
+
+// Keep the public profile in English while linking back to the visitor's portal.
+const source = document.referrer && new URL(document.referrer);
+if (source && source.origin === location.origin) {
+  let chinese = source.pathname.startsWith('/zh/');
+  if (/^\/(academic|talks)\//.test(source.pathname)) {
+    try { chinese = sessionStorage.getItem('molight.locale') === 'zh'; } catch {}
+  }
+  if (chinese) {
+    for (const link of document.querySelectorAll('a[data-portal]')) {
+      link.setAttribute('href', '/zh' + link.pathname);
+      link.hreflang = 'zh';
+    }
+    document.querySelector('.portal-return span').append(' · 中文');
+  }
+}
+
 const theme = document.querySelector('#theme');
 theme.hidden = false;
 theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));

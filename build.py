@@ -3,6 +3,7 @@ import json,html,re,shutil,datetime,sys
 from urllib.parse import urlparse,unquote
 from xml.etree import ElementTree as ET
 from portal.lattice import draw, wave
+from portal.illustrations import draw_figure, figures
 base='https://molight.github.io'
 out=P('_site')
 def read(name):return json.loads(P('content/'+name+'.json').read_text(encoding='utf8'))
@@ -51,6 +52,11 @@ for r in data:
 for r in data:check(set(r.get('related',[]))<=ids,r['id'])
 # Academic Profile keeps its own complete publication archive.
 data=[r for r in data if r['section']!='publications' or r.get('portal') is True]
+features=read('features')
+check(set(fields)==set(features)==set(figures),'Match each research feature to its figure')
+for k,story in features.items():
+ for pair in [story['lead'],story['caption'],*(pair for block in story['blocks'] for pair in block)]:
+  check(len(pair)==2 and all(isinstance(s,str) and s.strip() for s in pair),k)
 if out.exists():
  check((out/'.generated').exists() and not out.is_symlink(),'Use a clean _site directory')
  shutil.rmtree(out)
@@ -93,6 +99,38 @@ def card(r):
  return f"""<article data-search="{hay}" data-kind="{e(r['category'])}" data-year="{r['date'][:4]}" data-area="{' '.join(r['topics'])}" data-status="{e(r.get('status',''))}">
  <time>{r['date']}</time><div>{pic}<small>{e(meta)}</small><h3><a href="{url(item(r))}">{title(r)}</a></h3><p>{authors}</p></div><span>↗</span></article>"""
 def listing(rows):return ''.join(map(card,rows))
+def figure_path(code):
+ return '/figures/'+code+'-'+lang+'.svg'
+def graphic(code):
+ f=features[code]
+ alt=e(f.get('alt',f['caption'])[zh])
+ return f"""<figure class="feature-art">
+   <img src="{figure_path(code)}" alt="{alt}" width="520" height="332">
+   <figcaption>{e(f['caption'][zh])}</figcaption>
+ </figure>"""
+def discussion(f):
+ parts=''.join(f'<div><h2>{e(heading[zh])}</h2><p>{e(body[zh])}</p></div>' for heading,body in f['blocks'])
+ return '<div class="discussion">'+parts+'</div>'
+def research_page(t):
+ code=t[0]
+ f=features[code]
+ next_topic=topics[(topics.index(t)+1)%len(topics)]
+ rows=[r for r in data if code in r['topics']]
+ published=section(tr('Related work','相关成果'),listing(rows)) if rows else ''
+ return f"""<div class="wrap feature research-story">
+  <a class="back" href="{url('research')}">← {tr('All research areas','全部研究方向')}</a>
+  <div class="research-main">
+   <div class="question">
+    <svg class="glyph" aria-hidden="true" viewBox="0 0 64 56"><use href="/symbols.svg?v=fields3#{code}"/></svg>
+    <h1>{e(t[1+zh])}</h1><p class="intro">{e(f['lead'][zh])}</p>
+   </div>
+   {graphic(code)}
+  </div>
+  {discussion(f)}
+  {published}
+  <div class="feature-links">{A('publications',tr("Selected publications","代表性论文"))}
+   <a href="{url('research/'+next_topic[0])}">{e(next_topic[1+zh])} →</a></div>
+ </div>"""
 # Only the homepage uses a fixed phrase break. Keep the original titles in topics.json.
 home_breaks={
  'atoms':('Atomistic','原子尺度'),
@@ -119,8 +157,8 @@ def topic(t,*,home=False):
 def entrance():
  action=tr('Enter Molight','进入模拟之光')
  return f"""<dialog class="entrance" aria-labelledby="wordmark">
-   <div class="entrance-copy">
-     <button class="enter" type="button" aria-label="{action}" title="{action}" autofocus>
+   <button class="entrance-copy" type="button" aria-label="{action}" autofocus>
+     <span class="enter">
        <svg class="orbit" viewBox="0 0 240 240" aria-hidden="true">
          <circle cx="120" cy="120" r="103" stroke-opacity=".28"/>
          <circle cx="120" cy="120" r="115" stroke-opacity=".23" stroke-dasharray="2 7.032"/>
@@ -133,8 +171,8 @@ def entrance():
          <circle class="electron" cx="120" cy="235" r="3"/>
        </svg>
        <img src="/mark.svg?v=atoms" alt="" width="150" height="150" draggable="false">
-     </button>
-     <p id="wordmark" lang="en"><span>MOLIGHT</span><svg aria-hidden="true" viewBox="0 0 502 54" fill="url(#ice)" fill-rule="evenodd">
+     </span>
+     <span id="wordmark" lang="en"><span>MOLIGHT</span><svg aria-hidden="true" viewBox="0 0 502 54" fill="url(#ice)" fill-rule="evenodd">
        <defs><linearGradient id="ice" x2="0" y2="1">
          <stop stop-color="#ffffff"/><stop offset=".51" stop-color="#e6f7ff"/><stop offset="1" stop-color="#96cdf9"/>
        </linearGradient></defs>
@@ -145,9 +183,10 @@ def entrance():
        <path d="M341 10H299Q290 10 290 19V35Q290 44 299 44H331V32H310L317 23H342V53H297Q279 53 279 35V19Q279 1 297 1H334Z"/>
        <path d="M363 1H374V22H412V1H423V53H412V32H374V53H363Z"/>
        <path d="M442 1H502V11H478V53H466V11H442Z"/>
-     </svg></p>
-   </div>
- </dialog><script src="/entrance.js?v=1"></script>"""
+     </svg></span>
+     <span class="enter-prompt" aria-hidden="true">{tr('Enter','进入')}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></span>
+   </button>
+ </dialog><script src="/entrance.js?v=2"></script>"""
 def page(key,name,body,desc='',image=''):
  path=url(key)
  urls.append(path)
@@ -162,7 +201,7 @@ def page(key,name,body,desc='',image=''):
  <title>{name} · Molight</title><meta name="description" content="{desc}"><link rel="canonical" href="{base+path}">
  <link rel="alternate" hreflang="en" href="{base+url(key,False)}"><link rel="alternate" hreflang="zh" href="{base+url(key,True)}">
  <meta property="og:title" content="{name} · Molight"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{base+path}"><meta property="og:image" content="{e(share)}">
- <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=topics4"><script defer src="/portal.js?v=entrance1"></script></head>
+ <link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="icon" href="/mark.svg?v=atoms"><link rel="stylesheet" href="/portal.css?v=detail1"><script defer src="/portal.js?v=detail1"></script></head>
  <body class="{'front' if not key else 'detail'}">{entrance() if not key else ''}
  <header><div class="wrap bar">
    <a href="{url('')}" class="brand" aria-label="{tr('Molight home','模拟之光首页')}"><img src="/mark.svg?v=atoms" alt=""></a>
@@ -176,6 +215,10 @@ def select(key,label,pairs):
  return f'<select aria-label="{label}" data-filter="{key}"><option value="">{label}</option>'+''.join(f'<option value="{e(k)}">{e(v)}</option>' for k,v in pairs)+'</select>'
 for zh in [False,True]:
  lang=tr('en','zh')
+ for code in features:
+  svg=draw_figure(code,zh)
+  ET.fromstring(svg)
+  put(figure_path(code),svg)
  intro=tr('Molight is Yibin Dong’s research portal for computational materials science, multiscale modeling and AI.','模拟之光是董怡斌的个人科研门户，聚焦计算材料科学、多尺度模拟与科学智能。')
  home=f"""<div class="cover">
    <figure><img src="/surface.webp" width="2240" height="1280" fetchpriority="high" alt="{tr('Schematic of a curved atomic lattice','弯曲晶格示意图')}">
@@ -196,10 +239,7 @@ for zh in [False,True]:
  methods_url=url('research/methods')
  put(url('research/scales'),f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{e(fields["methods"][1+zh])}</title><link rel="canonical" href="{base+methods_url}"><meta http-equiv="refresh" content="0;url={methods_url}">{A("research/methods",fields["methods"][1+zh])}</html>')
  for t in topics:
-  rows=[r for r in data if t[0] in r['topics']]
-  publications=A('publications',nav['publications'][zh])
-  related=section(tr('Related work','相关成果'),listing(rows),publications) if rows else publications
-  page('research/'+t[0],t[1+zh],head(t[1+zh],t[3+zh],'research')+related+'</div>',t[3+zh])
+  page('research/'+t[0],t[1+zh],research_page(t),features[t[0]]['lead'][zh])
  empty={'software':tr('This catalogue will document research software, algorithms and interatomic potentials, including versions, licenses and validation cases. No public releases are listed yet.','本栏目将记录科研软件、算法与原子间势的版本、许可和验证案例。目前暂无公开项目。'),
  'insights':tr('No entries have been published yet.','目前暂无公开日志。')}
  for sec,options in cats.items():

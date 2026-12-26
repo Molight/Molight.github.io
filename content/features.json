@@ -1,0 +1,162 @@
+{
+  "atoms": {
+    "lead": [
+      "How does the arrangement of dislocations at a tungsten–iron interface affect its ability to capture irradiation defects?",
+      "钨铁界面上位错的排列方式如何影响界面捕获辐照缺陷的能力？"
+    ],
+    "caption": [
+      "Schematic of a square dislocation network at an interface. Orange lines trace the network.",
+      "界面方形位错网络示意。橙色线条表示位错网络。"
+    ],
+    "blocks": [
+      [
+        [
+          "Tracking damage at an interface",
+          "追踪界面附近的辐照损伤"
+        ],
+        [
+          "An energetic recoil atom can displace many neighbors, leaving vacancies and interstitials. Molecular dynamics follows this cascade in time. Tracking where defects end up helps distinguish capture at an interface from recombination.",
+          "高能反冲原子撞开周围的原子，留下空位和间隙原子。分子动力学可以追踪碰撞级联的全过程。逐个跟踪缺陷的去向，可以区分界面捕获与空位、间隙原子复合。"
+        ]
+      ],
+      [
+        [
+          "The role of network geometry",
+          "位错网络的几何效应"
+        ],
+        [
+          "In our W/Fe study, the (100) interface formed a square network and the (110) interface formed irregular hexagons. Both helped defects recombine. The square pattern also changed how slip began under shear.",
+          "在我们的钨铁界面研究中，(100) 界面形成方形位错网络，(110) 界面形成不规则六角位错网络。两种网络均促进了缺陷复合，方形网络还改变了剪切作用下的滑移启动方式。"
+        ]
+      ]
+    ]
+  },
+  "methods": {
+    "lead": [
+      "How much stress does it take to free a pinned dislocation? How does that stress relate to the strength of a material?",
+      "位错需要多大的应力才能摆脱障碍物的钉扎？这一应力与材料的宏观强度有何关系？"
+    ],
+    "caption": [
+      "Schematic of a dislocation bowing between two pinning points. Dashed lines show earlier positions.",
+      "位错在两个钉扎点之间弓出的示意图。虚线表示位错线先前的位置。"
+    ],
+    "blocks": [
+      [
+        [
+          "From atoms to dislocations",
+          "从原子到位错"
+        ],
+        [
+          "Consider a dislocation pinned by two obstacles. Density functional theory can provide reference defect energies. Molecular dynamics can then estimate the stress needed for the dislocation to break free at a given temperature and obstacle spacing.",
+          "以两个障碍物之间被钉扎的位错为例。密度泛函理论可以提供缺陷能的参考值。分子动力学则可估算在给定温度和障碍物间距下，位错脱钉所需的应力。"
+        ]
+      ],
+      [
+        [
+          "From dislocations to strength",
+          "从位错到强度"
+        ],
+        [
+          "A discrete dislocation dynamics model can use those stresses to describe obstacle strength. Crystal plasticity and finite element models can then relate slip in individual grains to a measurable stress–strain curve.",
+          "离散位错动力学模型可以用脱钉应力表征障碍物强度。再结合晶体塑性和有限元模型，就能把各晶粒内的滑移与实验可测的应力应变曲线联系起来。"
+        ]
+      ]
+    ]
+  },
+  "potentials": {
+    "lead": [
+      "If a potential reproduces the perfect crystal, can it still predict atomic forces near a defect or an interface?",
+      "一个能准确描述完整晶体的势函数，能否同样准确地预测缺陷和界面附近的原子受力？"
+    ],
+    "caption": [
+      "Schematic of a local atomic environment. The force on the central atom depends on its neighbors.",
+      "局部原子环境示意。中心原子的受力取决于周围原子的分布。"
+    ],
+    "blocks": [
+      [
+        [
+          "Selecting reference structures",
+          "选择参考构型"
+        ],
+        [
+          "A training set can span relaxed crystals, strained cells, defect cores and interfaces. Active learning helps identify unfamiliar atomic environments that warrant additional first-principles calculations.",
+          "训练集可包含弛豫后的晶体、受应变的晶胞、缺陷核心与界面。主动学习有助于识别模型不熟悉的原子环境，优先为这些构型补充第一性原理计算。"
+        ]
+      ],
+      [
+        [
+          "Testing transferability",
+          "检验可迁移性"
+        ],
+        [
+          "One test is to withhold an entire family of defect structures. Comparing forces, defect formation energies and migration barriers on these structures reveals where the potential can be used with confidence.",
+          "一种检验方法是将整类缺陷构型留在训练集之外。对这些构型分别比较原子受力、缺陷形成能和迁移能垒，可以判断势函数在哪些环境中可靠。"
+        ]
+      ]
+    ]
+  },
+  "experiments": {
+    "lead": [
+      "What can a change in surface hardness tell us about the damage that irradiation leaves inside stainless steel?",
+      "不锈钢表面硬度的变化，能告诉我们多少关于内部辐照损伤的信息？"
+    ],
+    "caption": [
+      "Schematic of transformation within a grain structure. Orange bands represent martensite.",
+      "晶粒内部相变示意。橙色条带代表马氏体。"
+    ],
+    "blocks": [
+      [
+        [
+          "What experiments reveal",
+          "实验观察"
+        ],
+        [
+          "In our study of 304NG stainless steel, the gradient nanostructured surface was harder before irradiation and showed a smaller relative hardness increase afterward. Microscopy revealed a widespread martensitic transformation.",
+          "在我们对 304NG 不锈钢的研究中，梯度纳米结构试样的初始表面硬度较高，辐照后的硬度相对增幅较小。显微表征显示，材料内部发生了大范围马氏体相变。"
+        ]
+      ],
+      [
+        [
+          "What simulations can test",
+          "模拟检验"
+        ],
+        [
+          "Microscopy showed the first lattice changes near stacking faults. Molecular dynamics let us follow the atomic rearrangements and test how pre-existing faults interact with irradiation defects as martensite forms.",
+          "显微观察发现，晶格重排首先出现在层错附近。通过分子动力学模拟，我们可以追踪马氏体形成时的原子运动，研究已有层错如何与辐照缺陷相互作用。"
+        ]
+      ]
+    ]
+  },
+  "ai": {
+    "lead": [
+      "When only a few experiments are possible, which material should we test next, and what would we learn from it?",
+      "实验机会有限时，下一次应该测试哪种材料？这次测试又能帮助我们排除哪些可能性？"
+    ],
+    "caption": [
+      "Conceptual map of candidate materials. The orange point illustrates a possible next experiment.",
+      "候选材料分布示意。橙点表示一次可能的后续实验。"
+    ],
+    "blocks": [
+      [
+        [
+          "Defining the search",
+          "确定筛选目标"
+        ],
+        [
+          "One question is how to select alloys that retain their mechanical properties after irradiation. A screening model would need composition, processing history, dose and temperature to compare candidates under similar conditions.",
+          "一个值得探索的问题是，如何筛选辐照后仍能保持力学性能的合金。为在相近条件下比较候选材料，筛选模型需要同时考虑成分、加工历史、辐照剂量和温度。"
+        ]
+      ],
+      [
+        [
+          "Choosing the next measurement",
+          "选择下一次测量"
+        ],
+        [
+          "A proposed strategy is to weigh predicted performance against uncertainty. A new measurement can then test the prediction and reveal whether the ranking of the remaining candidates should change.",
+          "一种可行的思路是同时考虑预测性能与预测的不确定性。用新测量结果检验预测，再判断其余候选材料的优先顺序是否需要调整。"
+        ]
+      ]
+    ]
+  }
+}

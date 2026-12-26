@@ -6,6 +6,7 @@ import json
 u='http://127.0.0.1:8787'
 topics=json.loads(Path('content/topics.json').read_text(encoding='utf8'))
 records=json.loads(Path('content/records.json').read_text(encoding='utf8'))
+features=json.loads(Path('content/features.json').read_text(encoding='utf8'))
 log_rows=sorted((r for r in records if r['section']=='insights'),key=lambda r:r['date'],reverse=True)
 assert [row[0] for row in topics]==['atoms','methods','potentials','experiments','ai']
 paths=[urlsplit(loc.text).path for loc in ET.parse('_site/sitemap.xml').iterfind('.//{*}loc')]
@@ -44,13 +45,14 @@ with sync_playwright() as pw:
  for w,h in [(1440,900),(653,729),(390,844),(320,560),(740,320)]:
   p.set_viewport_size(dict(width=w,height=h))
   assert entry.evaluate('el=>el.scrollWidth===innerWidth && el.scrollHeight<=innerHeight'),(w,h)
-  box=logo.bounding_box()
+  box=logo.locator('.enter').bounding_box()
   assert abs(box['x']+box['width']/2-w/2)<1
   word=entry.locator('#wordmark svg').bounding_box()
   assert abs(word['x']+word['width']/2-w/2)<1 and word['x']>=24
   assert word['y']>box['y']+box['height'] and word['y']+word['height']<h
   p.screenshot(path=f'../outputs/entrance{w}.png')
- logo.click()
+ assert logo.locator('.enter-prompt').is_visible()
+ logo.locator('#wordmark').click()
  assert not entry.is_visible()
  p.wait_for_function("document.activeElement.matches('.brand')")
  p.reload()
@@ -62,7 +64,7 @@ with sync_playwright() as pw:
   trigger=q.get_by_role('button',name='进入模拟之光')
   assert trigger.is_visible()
   assert q.get_by_role('dialog',name='MOLIGHT',exact=True).is_visible()
-  if action=='tap':trigger.tap()
+  if action=='tap':trigger.locator('.enter-prompt').tap()
   else:q.keyboard.press(action)
   q.locator('.entrance').wait_for(state='hidden',timeout=2500)
   q.locator('.lang').click()
@@ -172,6 +174,16 @@ with sync_playwright() as pw:
     p.locator('main a[href="/academic/publications/"]').click()
     p.wait_for_url(u+'/academic/publications/')
     assert p.locator('.paper').count()==8
+   if '/publications/paper-' in path:
+    ref=path.split('/')[-2]
+    record=next(r for r in records if r['id']==ref)
+    assert p.locator('main h1').inner_text()==record['title']
+    assert record['authors'] in p.locator('main').inner_text()
+    assert p.locator('main a[href^="https://doi.org/"]').get_attribute('href')==record['links']['DOI']
+    assert not p.locator('main figure,main img,.contribution').count()
+   if p.locator('.feature').count():
+    assert p.locator('.feature-art img').evaluate('el=>el.naturalWidth>0 && el.alt.length>0')
+    assert p.locator('.discussion h2').count()==2
    if path=='/academic/publications/':
     expected={r['links']['DOI'] for r in records if r['section']=='publications' and r['id'] in {'paper-'+str(i) for i in range(1,9)}}
     actual=set(p.locator('.paper a[href^="https://doi.org/"]').evaluate_all('els=>els.map(a=>a.href)'))
@@ -224,7 +236,10 @@ with sync_playwright() as pw:
    tile.click()
    p.wait_for_url(u+path+'research/'+code+'/')
    assert p.locator('main h1').inner_text()==label
-   assert p.locator('main .intro').inner_text()==row[3+zh]
+   assert p.locator('main .intro').inner_text()==features[code]['lead'][zh]!=row[3+zh]
+   selected=[r for r in records if r.get('portal') and code in r['topics'] and r['section']=='publications']
+   assert p.locator('main article h3 a').all_text_contents()==[r['title'] for r in selected]
+   assert not p.locator('main article img').count()
    assert p.locator(f'main a[href="{path}publications/"]').count()==1
    assert p.locator('main section').count()==int(p.locator('main article').count()>0)
    assert p.locator('.lang').get_attribute('href')==('/' if zh else '/zh/')+'research/'+code+'/'
@@ -235,6 +250,13 @@ with sync_playwright() as pw:
   assert p.locator('main .topic').evaluate_all('els=>els.map(a=>a.pathname)')==[path+'research/'+row[0]+'/' for row in topics]
   p.goto(u+path+'research/scales/')
   p.wait_for_url(u+path+'research/methods/',timeout=5000)
+ for language in ('/zh/','/'):
+  p.goto(u+language+'publications/')
+  p.locator('main a[href="/academic/publications/"]').click()
+  assert p.locator('.portal-return').get_attribute('href')==language
+  p.locator('#profile-name').click()
+  assert p.locator('.portal-return').get_attribute('href')==language
+  assert p.locator('h3 a[data-portal]').evaluate_all('els=>els.map(el=>el.pathname)')==[language+'research/'+slug+'/' for slug in ('atoms','methods','ai')]
  for key in ['about','activity','research','publications','contact']:
   p.goto(u+'/#'+key)
   p.wait_for_url(u+'/academic/#'+key,timeout=5000)

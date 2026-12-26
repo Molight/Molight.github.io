@@ -10,8 +10,8 @@
     "methods",
     "Computational Methods",
     "计算方法与多尺度模拟",
-    "How do defects affect material strength across scales? Rate theory, cluster dynamics and phase-field models describe how microstructures evolve. Discrete dislocation dynamics, crystal plasticity and finite element analysis link these changes to deformation. Computational methods include accelerated molecular dynamics, high-throughput simulations and reduced-order modeling.",
-    "缺陷如何影响材料强度？用速率理论、团簇动力学和相场模型描述微观组织演化，再通过离散位错动力学、晶体塑性和有限元分析研究材料变形。多尺度计算研究还涵盖加速分子动力学、高通量模拟与降阶建模。"
+    "How do defects affect material strength? Multiscale models connect atomic interactions to dislocation motion and deformation.",
+    "缺陷如何影响材料强度？通过多尺度模拟，把原子间相互作用、位错运动与材料变形联系起来。"
   ],
   [
     "potentials",
